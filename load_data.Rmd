@@ -1,0 +1,55 @@
+---
+title: "Accessing the data"
+output: html_document
+---
+
+Follow this script to access the curated data for the final project.  
+The data for tumor tissues were obtained from the TCGA project, while those for non-diseased tissue sites were obtained from the GTEx project.  
+Each tissue type (normal or tumor) has its data saved separately as ".rds" files. These ".rds" files include gene expression (raw gene counts and normalized gene expression), clinical information, and gene annotation details.
+
+The data are in the BST 280 course shared folder on HUIT Open OnDemand, which is read-only for students. Save a copy of this script in your own home folder (File > Save As) before you edit or knit it.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+## Load packages
+```{r message=FALSE}
+library(SummarizedExperiment)
+```
+
+## Load data
+```{r}
+# Course shared folder that holds the project data. It has four folders:
+#   tcga_cancer     tumor samples from TCGA, one file per cancer type
+#   gtex_normal     non-diseased tissues from GTEx, one file per tissue
+#   network_inputs  files needed to build PANDA networks
+#   tuberculosis    M. tuberculosis dataset, described in its own README.txt
+data_dir <- "~/174634/data"
+# List all data files
+list.files(data_dir, recursive = TRUE)
+# Let's look the colon cancer data
+obj <- readRDS(file.path(data_dir, "tcga_cancer", "tcga_coad.rds"))
+obj
+```
+
+## Gene expression data
+```{r}
+#To access the "raw_counts" assay, use the assay function:
+raw_counts <- assay(obj,"raw_counts")
+#To access the normalized gene expression (TPM and log transformed), use the assay function:
+normalized_exp <- assay(obj,"logtpm")
+```
+
+## Clinical information
+```{r}
+# To access the colData, which contains information about the columns (samples), use the colData function:
+clinical <- colData(obj)
+```
+
+## Gene annotation information
+```{r}
+# To access the rowData, which contains information about the rows (genes), use the rowData function:
+gene_annot <- rowData(obj)
+```
