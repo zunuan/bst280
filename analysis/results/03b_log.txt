@@ -1,0 +1,144 @@
+Allowing parallel execution with up to 2 working processes.
+
+===== LUAD : power 13 | 12 modules, 921 unassigned (grey) genes
+ module      n_genes ME_var_explained median_kME n_hubs n_shared n_strict_LUAD
+ turquoise   1003    0.371            0.579      124    418       14          
+ grey         921    0.090            0.194        0    324      122          
+ blue         907    0.391            0.622       75    604        9          
+ brown        661    0.370            0.583        7    281       23          
+ yellow       607    0.392            0.604      102    380        9          
+ green        446    0.331            0.598       22    342       13          
+ red          314    0.416            0.664       56    244        2          
+ black        256    0.411            0.656       43    221       10          
+ pink         127    0.449            0.676       21     67        5          
+ magenta      116    0.522            0.729       35     82        0          
+ purple       115    0.602            0.687       27     44        0          
+ greenyellow   86    0.490            0.637       22     58        5          
+ tan           63    0.477            0.679        1     24        1          
+ n_strict_LUSC
+  86          
+ 199          
+  24          
+  87          
+  38          
+  25          
+  11          
+   0          
+  17          
+   2          
+  19          
+   2          
+  20          
+ top_hubs                                                                          
+ KPNA2 KIF23 CKAP2L EXO1 CENPA ORC1 RACGAP1 BUB1 MCM6 STIL                         
+ (unassigned)                                                                      
+ NPIPA1 TUBGCP6 AC138969.4 NXF1 LENG8 FAM193B AHSA2 PLA2G4B TAF1C ENGASE           
+ RAPGEF2 FYCO1 KIAA1109 VPS13D DOCK9 MACF1 HERC1                                   
+ NCKAP1L CD4 LAIR1 MNDA SLCO2B1 DOK2 PLEKHO2 DOCK2 MYO1F ITGAM                     
+ ADH1B INMT SCN4B ADAMTS8 ABCA8 TCF21 FHL1 SCN7A C1QTNF7 PKNOX2                    
+ MSRB3 PRKG1 OLFML1 ZNF521 SGCD ZEB1 MYLK PDZRN3 PDGFRB DACT3                      
+ RHOJ CDH5 ARHGEF15 LDB2 CD34 ROBO4 CXorf36 MYCT1 TIE1 CYYR1                       
+ COL3A1 ADAMTS2 COL1A1 COL6A2 ADAM12 MXRA5 MEIS3 TSHZ3 MMP2 THY1                   
+ CD247 RASAL3 ITGAL ACAP1 ARHGAP9 PYHIN1 ZAP70 TRAF3IP3 NLRC3 TBC1D10C             
+ DNAI1 CFAP52 CDHR4 ZBBX CFAP43 TEKT1 DNAI2 LRRC71 CAPSL RSPH4A                    
+ PCDHGC3 PCDHGB7 PCDHGA12 PCDHGA10 PCDHGA9 PCDHGB6 PCDHGA11 PCDHGB2 PCDHGB3 PCDHGA6
+ TRIM16L                                                                           
+
+===== LUSC : power 12 | 12 modules, 555 unassigned (grey) genes
+ module      n_genes ME_var_explained median_kME n_hubs n_shared n_strict_LUAD
+ turquoise   1224    0.349            0.575       37    798       6           
+ blue         753    0.392            0.599       14    336       1           
+ brown        669    0.286            0.523       16    470      20           
+ yellow       630    0.436            0.665      158    403       6           
+ grey         555    0.076            0.180        0    250      62           
+ green        399    0.453            0.694       84    315       3           
+ red          275    0.364            0.579        1     86      26           
+ black        250    0.338            0.551       16    150       8           
+ pink         244    0.411            0.638       32     94      35           
+ magenta      220    0.365            0.582        4     64      20           
+ purple       197    0.354            0.591       11     51      11           
+ greenyellow  124    0.440            0.651       15     42       9           
+ tan           82    0.660            0.649       10     30       6           
+ n_strict_LUSC
+  15          
+  25          
+  49          
+  37          
+  46          
+   8          
+ 106          
+  13          
+  84          
+  72          
+  53          
+  20          
+   2          
+ top_hubs                                                                       
+ NKTR RBM6 NPIPA1 AC138969.4 NBPF12 GIGYF1 NISCH RBM5 PNISR GRIPAP1             
+ BUB1 CDC6 NCAPH CDC25A UNG SGO1 TIMELESS CDCA5 DKC1 POLR2D                     
+ A2M STARD8 CDH5 DLC1 ACVRL1 RHOJ SYNE1 LDB2 CD93 FLT4                          
+ DOCK2 NCKAP1L TNFRSF1B SASH3 WAS IL10RA PTPRC MYO1F SLA DOCK8                  
+ (unassigned)                                                                   
+ PDGFRB ZCCHC24 OLFML1 TIMP2 LAMA4 BGN EMILIN1 AEBP1 COL8A1 ZNF521              
+ KRT6C                                                                          
+ ACTN1 PCDHGC3 PCDHGA12 PCDHGC5 PCDHGB6 PCDHGA4 PCDHGA6 PCDHGA1 PCDHGA5 PCDHGA11
+ SFTA3 AQP4 SFTA2 C16orf89 ATOH8 PEBP4 C4BPA FOLR1 SCTR NKX2-1                  
+ ABCC5 SOX2 NTRK2 FOXE1                                                         
+ FXR1 PSMD2 PRKCI DCUN1D1 RP11-449K6.5 MAGEF1 TBCCD1 LSG1 PARL SPAST            
+ SRXN1 RP5-850E9.3 CYP4F3 CYP4F11 PTGR1 SLC7A11 TRIM16L ME1 SELENOI PGD         
+ ZMYND10 DNAI1 RSPH1 CFAP65 MORN5 CFAP43 C5orf49 CDHR4 RSPH4A TEKT1             
+Warning messages:
+1: In bicor(c(2.57373562499156, 2.14881753422391, 2.73906771807551,  :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+2: In bicor(c(0.0849886028928917, 0.0916047941524956, 0, 0.0501171611947504,  :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+3: In bicor(c(4.26785093039486, 5.32495026245417, 4.4554044010322,  :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+4: In (function (x, y = NULL, robustX = TRUE, robustY = TRUE, use = "all.obs",  :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+5: In bicor(E, MEs, maxPOutliers = P$maxPOutliers) :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+6: In bicor(c(3.47286152852168, 2.86629109082295, 2.88018030534244,  :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+7: In bicor(c(4.04884474856492, 2.91641498940223, 5.8602841618281,  :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+8: In bicor(c(0.0155765172942991, 0.648869290549655, 0.247146143062159,  :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+9: In (function (x, y = NULL, robustX = TRUE, robustY = TRUE, use = "all.obs",  :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+10: In bicor(E, MEs, maxPOutliers = P$maxPOutliers) :
+  bicor: zero MAD in variable 'x'. Pearson correlation was used for individual columns with zero (or missing) MAD.
+
+===== module overlap: universe 5622 genes; 144 module pairs tested (hypergeometric, BH)
+
+Best LUSC match for each LUAD module
+ LUAD_module LUSC_module n_LUAD n_LUSC overlap jaccard      FDR
+   turquoise        blue   1003    753     684   0.638  0.0e+00
+        blue   turquoise    907   1224     771   0.567  0.0e+00
+       brown   turquoise    661   1224     279   0.174  9.3e-36
+      yellow      yellow    607    630     389   0.459 6.8e-265
+       green       brown    446    669     190   0.205  2.1e-66
+         red       green    314    399     192   0.369 7.1e-155
+       black       brown    256    669     152   0.197  8.1e-78
+        pink       green    127    399      79   0.177  1.9e-59
+     magenta      yellow    116    630     110   0.173  1.3e-98
+      purple         tan    115     82      74   0.602 4.4e-127
+ greenyellow       black     86    250      46   0.159  1.5e-39
+         tan greenyellow     63    124      37   0.247  5.0e-46
+
+Best LUAD match for each LUSC module
+ LUSC_module LUAD_module n_LUSC n_LUAD overlap jaccard      FDR
+   turquoise        blue   1224    907     771   0.567  0.0e+00
+        blue   turquoise    753   1003     684   0.638  0.0e+00
+       brown       green    669    446     190   0.205  2.1e-66
+      yellow      yellow    630    607     389   0.459 6.8e-265
+       green         red    399    314     192   0.369 7.1e-155
+         red   turquoise    275   1003      45   0.036  1.0e+00
+       black greenyellow    250     86      46   0.159  1.5e-39
+        pink       green    244    446      83   0.137  2.2e-32
+     magenta         tan    220     63      18   0.068  1.2e-10
+      purple   turquoise    197   1003      99   0.090  3.8e-25
+ greenyellow         tan    124     63      37   0.247  5.0e-46
+         tan      purple     82    115      74   0.602 4.4e-127
+null device 
+          1 

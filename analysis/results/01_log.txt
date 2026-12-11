@@ -1,0 +1,327 @@
+samples: 515 498 564 
+genes: shared 33089 -> protein-coding 17443 -> non-chrM 17430 -> expressed 16263
+duplicated gene symbols after filter: 13 
+variance explained PC1-10 (%): 41.69 11.02 4.32 2.88 2.43 1.8 1.62 1.4 1.22 1.16 
+
+PC ~ covariate R^2 (rows = subset:covariate, cols = PC1..5)
+                                   PC
+paste(subset, covariate, sep = ":")     1     2     3     4     5
+                     all:age        0.184 0.002 0.001 0.012 0.014
+                     all:chrM_pct   0.103 0.020 0.002 0.071 0.007
+                     all:group      0.918 0.748 0.012 0.010 0.024
+                     all:sex        0.000 0.072 0.003 0.008 0.001
+                     all:study      0.841 0.087 0.001 0.007 0.002
+                     all:uniq_map   0.025 0.000 0.012 0.004 0.002
+                     GTEx:age       0.056 0.103 0.051 0.025 0.050
+                     GTEx:chrM_pct  0.141 0.256 0.055 0.208 0.127
+                     GTEx:rin       0.070 0.370 0.291 0.045 0.271
+                     GTEx:sex       0.003 0.011 0.020 0.001 0.000
+                     GTEx:uniq_map  0.000 0.001 0.004 0.001 0.001
+                     tumor:age      0.000 0.007 0.027 0.004 0.001
+                     tumor:batch    0.560 0.788 0.070 0.095 0.137
+                     tumor:chrM_pct 0.018 0.057 0.000 0.044 0.031
+                     tumor:group    0.525 0.775 0.015 0.003 0.062
+                     tumor:sex      0.081 0.092 0.000 0.013 0.003
+                     tumor:stage    0.023 0.018 0.017 0.002 0.006
+                     tumor:uniq_map 0.032 0.007 0.051 0.029 0.015
+null device 
+          1 
+
+hierarchical clustering cut at k = 3 vs group
+   group
+hc  GTEx LUAD LUSC
+  1    2  505   59
+  2    0   10  439
+  3  562    0    0
+
+k-means summary
+  k silhouette ARI_vs_group tot_withinss
+1 2     0.3231       0.5842      2826945
+2 3     0.2891       0.8873      2306134
+3 4     0.2429       0.7897      2203031
+4 5     0.1496       0.6210      2104033
+5 6     0.1157       0.5186      2037028
+
+k-means k = 3 vs group
+      group
+kmeans GTEx LUAD LUSC
+     1    0  499   47
+     2  564    4    2
+     3    0   12  449
+
+Outlier nominations by group
+                   GTEx LUAD LUSC
+A_pca_3MAD            9   17   31
+A_cluster_mismatch    2   20   66
+B_low_correlation    10    5    4
+A_and_B               3    1    4
+any                  17   31   70
+low_map_flag         25    1    1
+low_map_and_any       1    1    0
+
+Rule A (3 MAD) hits per PC:
+     
+      GTEx LUAD LUSC
+  PC1    9    3    7
+  PC2    0    9   19
+  PC3    1    2    4
+  PC4    0    3    0
+  PC5    0    2    3
+
+Samples nominated by cluster mismatch or by rule B:
+ group sex uniq_map chrM_pct rin km3 hc3 mean_within_cor out_A_pca
+  LUAD   M     87.9     8.71  NA   3   1           0.813     FALSE
+  LUAD   F     87.5     2.34  NA   3   1           0.816     FALSE
+  LUAD   M     89.5     6.33  NA   2   1           0.840      TRUE
+  LUAD   F     87.7     2.99  NA   1   1           0.745     FALSE
+  LUAD   M     88.8     5.91  NA   2   1           0.847     FALSE
+  LUAD   F     80.7     2.18  NA   1   1           0.758     FALSE
+  LUAD   F     81.4     3.11  NA   3   2           0.817      TRUE
+  LUAD   F     87.2     4.93  NA   2   1           0.819      TRUE
+  LUAD   M     89.1     3.14  NA   1   2           0.829     FALSE
+  LUAD   M     88.8     4.49  NA   1   2           0.841      TRUE
+  LUAD   M     87.0     2.38  NA   3   2           0.789      TRUE
+  LUAD   M     86.1     3.97  NA   1   1           0.732     FALSE
+  LUAD   M     82.9     0.76  NA   3   1           0.783     FALSE
+  LUAD   F     80.7     3.06  NA   1   2           0.845     FALSE
+  LUAD   M     89.7     1.46  NA   1   2           0.803     FALSE
+  LUAD   F     83.4     2.61  NA   3   1           0.832     FALSE
+  LUAD   F     87.2     2.32  NA   3   2           0.796      TRUE
+  LUAD   M     87.6     6.00  NA   1   1           0.765     FALSE
+  LUAD   F     87.2     4.31  NA   3   1           0.781     FALSE
+  LUAD   F     86.8    11.10  NA   3   2           0.786      TRUE
+  LUAD   F     84.6     8.22  NA   3   2           0.817      TRUE
+  LUAD   F     82.6     6.26  NA   2   1           0.843      TRUE
+  LUAD   F     88.3     2.46  NA   3   1           0.790     FALSE
+  LUAD   F     88.6     8.52  NA   3   2           0.812      TRUE
+  LUAD   F     57.5     0.10  NA   1   1           0.730      TRUE
+  LUSC   M     84.6     2.50  NA   1   1           0.827     FALSE
+  LUSC   M     89.7     1.99  NA   1   1           0.829     FALSE
+  LUSC   F     87.2     5.20  NA   1   2           0.812      TRUE
+  LUSC   M     86.6     5.36  NA   3   1           0.838     FALSE
+  LUSC   F     80.7     2.54  NA   1   1           0.804     FALSE
+  LUSC   M     85.5     7.39  NA   1   1           0.814     FALSE
+  LUSC   M     87.5     5.41  NA   3   1           0.848     FALSE
+  LUSC   F     89.8     1.88  NA   3   1           0.794     FALSE
+  LUSC   M     85.6     2.91  NA   1   2           0.850     FALSE
+  LUSC   M     80.0     2.63  NA   1   1           0.838     FALSE
+  LUSC   F     81.6     1.81  NA   1   2           0.841     FALSE
+  LUSC   F     85.7     4.68  NA   2   1           0.789      TRUE
+  LUSC   M     86.5     3.40  NA   1   1           0.792      TRUE
+  LUSC   M     85.9     3.10  NA   1   1           0.815      TRUE
+  LUSC   M     75.8     0.86  NA   3   1           0.787     FALSE
+  LUSC   F     85.5     4.02  NA   1   1           0.793      TRUE
+  LUSC   M     86.5     3.31  NA   1   2           0.850      TRUE
+  LUSC   F     86.8     1.94  NA   1   1           0.828     FALSE
+  LUSC   M     86.7     2.13  NA   3   1           0.849     FALSE
+  LUSC   M     87.3     0.94  NA   1   1           0.841      TRUE
+  LUSC   M     82.3     2.80  NA   3   1           0.840     FALSE
+  LUSC   F     84.6     2.24  NA   3   1           0.806     FALSE
+  LUSC   M     86.2     4.50  NA   3   1           0.785     FALSE
+  LUSC   F     83.4     6.48  NA   1   1           0.826      TRUE
+  LUSC   F     82.4     3.23  NA   1   1           0.806      TRUE
+  LUSC   M     84.7     1.20  NA   3   1           0.836     FALSE
+  LUSC   M     85.2     1.10  NA   3   1           0.816     FALSE
+  LUSC   F     89.8     1.83  NA   1   1           0.795     FALSE
+  LUSC   M     89.9     2.85  NA   1   2           0.824     FALSE
+  LUSC   F     85.0     2.54  NA   1   1           0.804      TRUE
+  LUSC   M     88.6     3.46  NA   1   1           0.794      TRUE
+  LUSC   F     85.9     2.38  NA   1   1           0.806      TRUE
+  LUSC   M     86.5     7.33  NA   1   1           0.828      TRUE
+  LUSC   F     83.3     3.19  NA   1   1           0.800     FALSE
+  LUSC   M     87.2     3.25  NA   1   1           0.806     FALSE
+  LUSC   F     83.9     3.25  NA   1   1           0.816      TRUE
+  LUSC   M     83.9     2.62  NA   1   1           0.777      TRUE
+  LUSC   M     83.3     3.03  NA   1   2           0.845     FALSE
+  LUSC   M     88.2     4.95  NA   1   1           0.795      TRUE
+  LUSC   M     84.8     1.84  NA   1   1           0.832     FALSE
+  LUSC   M     85.4     4.63  NA   1   1           0.824      TRUE
+  LUSC   F     84.0     5.43  NA   1   1           0.676     FALSE
+  LUSC   M     87.0     4.64  NA   1   1           0.815      TRUE
+  LUSC   M     87.7     3.65  NA   3   1           0.792     FALSE
+  LUSC   F     84.9     4.55  NA   1   1           0.793      TRUE
+  LUSC   F     80.5     1.22  NA   1   1           0.813      TRUE
+  LUSC   M     86.6     2.29  NA   1   1           0.785     FALSE
+  LUSC   M     74.2     5.53  NA   1   1           0.813      TRUE
+  LUSC   M     83.8     2.62  NA   1   1           0.780      TRUE
+  LUSC   F     80.8     1.94  NA   1   1           0.821      TRUE
+  LUSC   M     75.9     2.05  NA   1   1           0.732      TRUE
+  LUSC   M     85.7     2.37  NA   1   2           0.857     FALSE
+  LUSC   F     84.8     1.30  NA   1   1           0.836     FALSE
+  LUSC   F     84.0     1.55  NA   1   1           0.833     FALSE
+  LUSC   M     88.2     2.94  NA   1   1           0.828     FALSE
+  LUSC   M     83.5     1.48  NA   3   1           0.829     FALSE
+  LUSC   M     81.7     6.35  NA   1   1           0.833     FALSE
+  LUSC   M     89.5     4.56  NA   2   1           0.741      TRUE
+  LUSC   M     89.5     1.71  NA   3   1           0.779     FALSE
+  LUSC   M     89.0     3.25  NA   3   1           0.804     FALSE
+  LUSC   M     87.0     2.84  NA   1   1           0.797      TRUE
+  LUSC   F     86.2     1.29  NA   3   1           0.844     FALSE
+  LUSC   F     89.1     1.87  NA   3   1           0.777     FALSE
+  LUSC   F     88.8     2.76  NA   1   1           0.795      TRUE
+  LUSC   F     82.9     5.04  NA   1   1           0.841     FALSE
+  LUSC   F     86.8     2.06  NA   3   1           0.848     FALSE
+  GTEx   F     86.7     1.59 6.0   2   3           0.863     FALSE
+  GTEx   M     89.6     2.97 6.8   2   3           0.860     FALSE
+  GTEx   M     92.9    21.08 6.6   2   3           0.794      TRUE
+  GTEx   M     90.6     5.81 5.8   2   1           0.864      TRUE
+  GTEx   M     90.6     2.62 6.3   2   3           0.836     FALSE
+  GTEx   M     92.2     2.82 6.4   2   3           0.863     FALSE
+  GTEx   M     92.0     5.99 6.5   2   1           0.833     FALSE
+  GTEx   F     90.0     3.58 7.8   2   3           0.861     FALSE
+  GTEx   F     89.6     1.97 7.2   2   3           0.863     FALSE
+  GTEx   M     87.3     2.75 7.4   2   3           0.863     FALSE
+ out_A_mismatch out_B_cor                      barcode
+           TRUE     FALSE TCGA-44-7660-01A-11R-2066-07
+           TRUE     FALSE TCGA-L9-A5IP-01A-21R-A39D-07
+           TRUE     FALSE TCGA-L4-A4E6-01A-11R-A24H-07
+          FALSE      TRUE TCGA-50-6591-01A-11R-1755-07
+           TRUE     FALSE TCGA-93-A4JP-01A-11R-A24X-07
+          FALSE      TRUE TCGA-64-1678-01A-01R-0946-07
+           TRUE     FALSE TCGA-55-8204-01A-11R-2241-07
+           TRUE     FALSE TCGA-86-A4P8-01A-11R-A24X-07
+           TRUE     FALSE TCGA-78-7542-01A-21R-2066-07
+           TRUE     FALSE TCGA-55-8614-01A-11R-2403-07
+           TRUE     FALSE TCGA-44-5643-01A-01R-1628-07
+          FALSE      TRUE TCGA-78-7155-01A-11R-2039-07
+           TRUE     FALSE TCGA-35-5375-01A-01R-1628-07
+           TRUE     FALSE TCGA-MP-A4TF-01A-11R-A262-07
+           TRUE     FALSE TCGA-49-AAR9-01A-21R-A41B-07
+           TRUE     FALSE TCGA-50-6590-01A-12R-1858-07
+           TRUE     FALSE TCGA-50-5931-01A-11R-1755-07
+          FALSE      TRUE TCGA-55-7815-01A-11R-2170-07
+           TRUE     FALSE TCGA-91-6847-01A-11R-1949-07
+           TRUE     FALSE TCGA-55-7724-01A-11R-2170-07
+           TRUE     FALSE TCGA-55-7726-01A-11R-2170-07
+           TRUE     FALSE TCGA-99-AA5R-01A-11R-A39D-07
+           TRUE     FALSE TCGA-53-7624-01A-11R-2066-07
+           TRUE     FALSE TCGA-75-6214-01A-41R-1949-07
+          FALSE      TRUE TCGA-44-3917-01A-01R-A278-07
+           TRUE     FALSE TCGA-98-7454-01A-11R-2045-07
+           TRUE     FALSE TCGA-77-8007-01A-11R-2187-07
+           TRUE     FALSE TCGA-98-A53H-01A-12R-A262-07
+           TRUE     FALSE TCGA-33-6738-01A-11R-1949-07
+           TRUE     FALSE TCGA-37-4132-01A-01R-1100-07
+           TRUE     FALSE TCGA-33-AASB-01A-11R-A405-07
+           TRUE     FALSE TCGA-94-7943-01A-11R-2187-07
+           TRUE     FALSE TCGA-33-4587-01A-11R-2125-07
+           TRUE     FALSE TCGA-66-2744-01A-01R-0980-07
+           TRUE     FALSE TCGA-21-5787-01A-01R-1635-07
+           TRUE     FALSE TCGA-46-3766-01A-01R-0980-07
+           TRUE     FALSE TCGA-98-A53C-01A-11R-A262-07
+           TRUE     FALSE TCGA-66-2756-01A-01R-0851-07
+           TRUE     FALSE TCGA-22-1017-01A-01R-0692-07
+           TRUE     FALSE TCGA-37-4135-01A-01R-1100-07
+           TRUE     FALSE TCGA-22-5481-01A-31R-1949-07
+           TRUE     FALSE TCGA-22-1016-01A-01R-0692-07
+           TRUE     FALSE TCGA-O2-A52Q-01A-11R-A26W-07
+           TRUE     FALSE TCGA-56-8201-01A-11R-2247-07
+           TRUE     FALSE TCGA-52-7812-01A-11R-2125-07
+           TRUE     FALSE TCGA-33-4566-01A-01R-1443-07
+           TRUE     FALSE TCGA-33-4533-01A-01R-1201-07
+           TRUE     FALSE TCGA-85-8352-01A-31R-2326-07
+           TRUE     FALSE TCGA-43-2576-01A-01R-A32Z-07
+           TRUE     FALSE TCGA-39-5034-01A-01R-1443-07
+           TRUE     FALSE TCGA-22-5483-01A-01R-1820-07
+           TRUE     FALSE TCGA-37-3792-01A-01R-0980-07
+           TRUE     FALSE TCGA-43-7658-01A-11R-2125-07
+           TRUE     FALSE TCGA-58-8388-01A-11R-2326-07
+           TRUE     FALSE TCGA-43-2581-01A-01R-0851-07
+           TRUE     FALSE TCGA-43-5668-01A-01R-1635-07
+           TRUE     FALSE TCGA-60-2714-01A-01R-0851-07
+           TRUE     FALSE TCGA-63-6202-01A-11R-1820-07
+           TRUE     FALSE TCGA-37-4141-01A-02R-1100-07
+           TRUE     FALSE TCGA-NK-A5D1-01A-11R-A26W-07
+           TRUE     FALSE TCGA-22-4596-01A-01R-1201-07
+           TRUE     FALSE TCGA-66-2754-01A-01R-0980-07
+           TRUE     FALSE TCGA-56-6546-01A-11R-1820-07
+           TRUE     FALSE TCGA-98-A53D-01A-32R-A262-07
+           TRUE     FALSE TCGA-60-2697-01A-11R-2125-07
+           TRUE     FALSE TCGA-85-8584-01A-11R-2403-07
+           TRUE      TRUE TCGA-37-4129-01A-01R-1100-07
+           TRUE     FALSE TCGA-NC-A5HJ-01A-11R-A26W-07
+           TRUE     FALSE TCGA-56-7223-01A-11R-2045-07
+           TRUE     FALSE TCGA-85-A513-01A-12R-A26W-07
+           TRUE     FALSE TCGA-22-4594-01A-01R-1201-07
+           TRUE     FALSE TCGA-39-5040-01A-21R-2125-07
+           TRUE     FALSE TCGA-22-1005-01A-01R-0692-07
+           TRUE     FALSE TCGA-37-5819-01A-01R-1635-07
+           TRUE     FALSE TCGA-39-5011-01A-01R-1443-07
+           TRUE      TRUE TCGA-37-4130-01A-01R-1100-07
+           TRUE     FALSE TCGA-85-8048-01A-11R-2247-07
+           TRUE     FALSE TCGA-60-2695-01A-01R-0851-07
+           TRUE     FALSE TCGA-63-A5MN-01A-22R-A27Q-07
+           TRUE     FALSE TCGA-60-2706-01A-01R-0851-07
+           TRUE     FALSE TCGA-46-3769-01A-01R-0980-07
+           TRUE     FALSE TCGA-33-6737-01A-11R-1820-07
+           TRUE      TRUE TCGA-56-8623-01A-11R-A28V-07
+           TRUE     FALSE TCGA-56-8083-01A-11R-2247-07
+           TRUE     FALSE TCGA-63-A5MW-01A-11R-A26W-07
+           TRUE     FALSE TCGA-85-6560-01A-11R-1820-07
+           TRUE     FALSE TCGA-66-2757-01A-01R-0851-07
+           TRUE      TRUE TCGA-O2-A5IB-01A-11R-A27Q-07
+           TRUE     FALSE TCGA-85-A510-01A-11R-A26W-07
+           TRUE     FALSE TCGA-43-2578-01A-01R-0851-07
+           TRUE     FALSE TCGA-63-A5MM-01A-11R-A26W-07
+          FALSE      TRUE     GTEX-13NZ8-0326-SM-5L3DF
+          FALSE      TRUE     GTEX-145MH-0626-SM-5NQAK
+          FALSE      TRUE     GTEX-1ICLY-0926-SM-CM2RJ
+           TRUE      TRUE     GTEX-16MTA-1226-SM-7KULL
+          FALSE      TRUE     GTEX-1GMRU-1426-SM-9WPPL
+          FALSE      TRUE     GTEX-14E6D-1026-SM-5S2RS
+           TRUE      TRUE     GTEX-1FIGZ-0326-SM-7RHGT
+          FALSE      TRUE     GTEX-1A8FM-0826-SM-793D5
+          FALSE      TRUE     GTEX-1F7RK-0826-SM-7SB8V
+          FALSE      TRUE     GTEX-14C39-0326-SM-5TDDX
+
+Low-mapping samples: mean within-group correlation vs rest
+  group low_map mean_within_cor.n mean_within_cor.mean mean_within_cor.min
+1  GTEx   FALSE           539.000                0.909               0.794
+2  LUAD   FALSE           514.000                0.848               0.732
+3  LUSC   FALSE           497.000                0.849               0.676
+4  GTEx    TRUE            25.000                0.911               0.885
+5  LUAD    TRUE             1.000                0.730               0.730
+6  LUSC    TRUE             1.000                0.862               0.862
+R version 4.5.3 (2026-03-11)
+Platform: x86_64-conda-linux-gnu
+Running under: Red Hat Enterprise Linux 9.8 (Plow)
+
+Matrix products: default
+BLAS/LAPACK: /data/pinello/SHARED_SOFTWARE/envs/za145_envs/bst280/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] cluster_2.1.8.3             pheatmap_1.0.13            
+ [3] ggplot2_4.0.4               SummarizedExperiment_1.40.0
+ [5] Biobase_2.70.0              GenomicRanges_1.62.1       
+ [7] Seqinfo_1.0.0               IRanges_2.44.0             
+ [9] S4Vectors_0.48.1            BiocGenerics_0.56.0        
+[11] generics_0.1.4              MatrixGenerics_1.22.0      
+[13] matrixStats_1.5.0          
+
+loaded via a namespace (and not attached):
+ [1] Matrix_1.7-6        gtable_0.3.6        dplyr_1.2.1        
+ [4] compiler_4.5.3      tidyselect_1.2.1    textshaping_1.1.0  
+ [7] systemfonts_1.3.4   scales_1.4.0        lattice_0.23-1     
+[10] R6_2.6.1            XVector_0.50.0      labeling_0.4.3     
+[13] S4Arrays_1.10.1     tibble_3.3.1        DelayedArray_0.36.1
+[16] pillar_1.11.1       RColorBrewer_1.1-3  rlang_1.3.0        
+[19] S7_1.0.0            SparseArray_1.10.10 cli_3.6.6          
+[22] withr_3.0.3         magrittr_2.0.5      grid_4.5.3         
+[25] lifecycle_1.0.5     vctrs_0.7.3         glue_1.8.1         
+[28] farver_2.1.2        ragg_1.5.2          abind_1.4-8        
+[31] tools_4.5.3         pkgconfig_2.0.3    

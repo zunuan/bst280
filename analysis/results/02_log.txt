@@ -1,0 +1,145 @@
+samples: 564 515 498  genes: 16263 
+[1] "GTEx" "LUAD" "LUSC" "sexM"
+
+ LUAD_vs_GTEx : FDR<0.05 only: 14910  | with |log2FC|>1:
+ down    ns    up 
+ 2801 12449  1013 
+
+ LUSC_vs_GTEx : FDR<0.05 only: 15193  | with |log2FC|>1:
+ down    ns    up 
+ 3313 11336  1614 
+
+DEG classes
+
+              LUAD-specific               LUSC-specific 
+                        695                        1808 
+                     not DE shared (opposite direction) 
+                      10641                          30 
+    shared (same direction) 
+                       3089 
+
+LUAD direction x LUSC direction
+      LUSC
+LUAD    down    ns    up
+  down  2400   388    13
+  ns     896 10641   912
+  up      17   307   689
+
+Overlap: LUAD DEGs 3814, LUSC DEGs 4927, both 3119, Jaccard 0.555
+log2FC correlation LUAD vs LUSC (all genes): Pearson 0.843 
+LUAD-specific with same-sign LUSC FDR<0.05 (fails only the fold-change cut): 579 of 695 
+LUSC-specific with same-sign LUAD FDR<0.05 (fails only the fold-change cut): 1538 of 1808 
+DEGs on sex chromosomes by class:
+                         
+                          chrX chrY
+  LUAD-specific             39    0
+  LUSC-specific             60    1
+  not DE                   369    6
+  shared (same direction)  105    2
+
+Top 10 up / LUAD_vs_GTEx : SPP1 XAGE1B XAGE1A CEACAM5 FAM83A CRABP2 B3GNT3 MTRNR2L12 SPINK1 CST1 
+Top 10 down: FCN3 DEFA3 DEFA1B DEFA1 BTNL9 IL1RL1 HBA2 DES TMEM100 HBA1 
+
+Top 10 up / LUSC_vs_GTEx : KRT6A KRT5 KRT17 KRT16 KRT6B CALML3 KRT6C SPRR1B S100A2 DSG3 
+Top 10 down: FCN3 DEFA1B DEFA3 HBA2 DES HBA1 SFTPC TMEM100 IL1RL1 HBB 
+
+DEG PCA: n genes 5622  variance explained PC1-5 (%): 44.1 9.88 3.58 2.72 2.59 
+R^2 of group on PC1, PC2: 0.916 0.723 
+
+Sample hclust k=3 vs group (DEGs)
+   group
+hc  GTEx LUAD LUSC
+  1    0  410   14
+  2    0   94  482
+  3  564   11    2
+ARI: 0.801 
+
+Sample k-means k=3 vs group (DEGs)
+      group
+kmeans GTEx LUAD LUSC
+     1    0  498   41
+     2  564    3    2
+     3    0   14  455
+
+Sample k-means on DEGs
+  k silhouette ARI_vs_group
+1 2     0.3432       0.5861
+2 3     0.2831       0.8956
+3 4     0.2352       0.7793
+4 5     0.1381       0.6125
+5 6     0.1093       0.5175
+
+Gene k-means on DEG z-scores (silhouette on 1 - Pearson)
+  k silhouette tot_withinss
+1 2     0.5814      4823423
+2 3     0.4714      4545545
+3 4     0.2271      4361820
+4 5     0.1930      4230119
+5 6     0.1368      4109256
+6 7     0.1210      4018811
+7 8     0.1313      3942150
+
+Gene k-means k = 3 : cluster x DEG class
+       class
+cluster LUAD-specific LUSC-specific shared (opposite direction)
+      1           233           192                          17
+      2            87           912                          13
+      3           375           704                           0
+       class
+cluster shared (same direction)
+      1                      31
+      2                     663
+      3                    2395
+cluster mean z-score by group:
+   GTEx  LUAD  LUSC
+1 -0.11  0.56 -0.46
+2 -0.72  0.09  0.73
+3  0.89 -0.42 -0.58
+
+Gene k-means k = 4 : cluster x DEG class
+       class
+cluster LUAD-specific LUSC-specific shared (opposite direction)
+      1            15           904                          13
+      2           370           262                           0
+      3             5           631                           3
+      4           305            11                          14
+       class
+cluster shared (same direction)
+      1                     507
+      2                    1976
+      3                     424
+      4                     182
+cluster mean z-score by group:
+   GTEx  LUAD  LUSC
+1 -0.71  0.01  0.79
+2  0.93 -0.51 -0.53
+3  0.70 -0.06 -0.73
+4 -0.61  0.64  0.03
+
+Gene k-means k = 6 : cluster x DEG class
+       class
+cluster LUAD-specific LUSC-specific shared (opposite direction)
+      1            19           474                           0
+      2           340           184                           0
+      3             2           422                          15
+      4           288             5                           2
+      5            21           290                           0
+      6            25           433                          13
+       class
+cluster shared (same direction)
+      1                     482
+      2                     921
+      3                      78
+      4                     131
+      5                    1401
+      6                      76
+cluster mean z-score by group:
+   GTEx  LUAD  LUSC
+1 -0.84  0.21  0.73
+2  0.88 -0.55 -0.44
+3  0.53  0.14 -0.75
+4 -0.59  0.65 -0.01
+5  0.95 -0.38 -0.68
+6 -0.47 -0.29  0.84
+null device 
+          1 

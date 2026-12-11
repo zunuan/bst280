@@ -1,0 +1,33 @@
+max |difference| in tumor-vs-GTEx log2FC vs script 02: 0 
+LUAD vs LUSC: FDR<0.05 only: 13494 
+
+LUAD>LUSC LUSC>LUAD        ns 
+      574       671     15018 
+
+proposal class x direct contrast
+                             
+                              LUAD>LUSC LUSC>LUAD    ns
+  LUAD-specific                     135        78   482
+  LUSC-specific                     205       325  1278
+  not DE                            119        91 10431
+  shared (opposite direction)        17        13     0
+  shared (same direction)            98       164  2827
+
+strict classes
+
+LUAD-specific down   LUAD-specific up LUSC-specific down   LUSC-specific up 
+                78                135                205                325 
+      not specific opposite direction 
+             15490                 30 
+shared same-direction DEGs that also differ between subtypes (magnitude differs): 262 
+
+ LUSC-specific up top 15 by |LUAD-LUSC log2FC|: KRT5 CALML3 KRT6B DSG3 KRT14 KRT6C SPRR2A CLCA2 DSC3 PKP1 SPRR1A TP63 TRIM29 SPRR3 DAPL1 
+
+ LUSC-specific down top 15 by |LUAD-LUSC log2FC|: SFTA2 NKX2-1 SFTA3 SLC34A2 C16orf89 FOLR1 SFTPB KRT7 SLC22A31 MSLN CAPN8 MLPH TMC5 TMEM125 ACSL5 
+
+ LUAD-specific down top 15 by |LUAD-LUSC log2FC|: JAG1 COL4A5 ATP1B3 P2RY1 SOSTDC1 ADM NRARP TGM1 EFNB1 EFS IGF2BP2 TMEM246 DST MT1X ARL4D 
+
+ LUAD-specific up top 15 by |LUAD-LUSC log2FC|: XAGE1B SPINK1 XAGE1A CLDN3 AC011513.3 SPDEF MUC21 GOLT1A MUC5B PPP1R14D SMIM22 SMPDL3B DPP4 FGA PAEP 
+
+ opposite direction top 15 by |LUAD-LUSC log2FC|: KRT13 PI3 NAPSA CSTA CEACAM6 ANXA8 NTRK2 TESC SLC44A4 MUC1 PRR15L C4BPA VSTM2L RORC S1PR5 
+strict specific genes on chrX/chrY: 32 

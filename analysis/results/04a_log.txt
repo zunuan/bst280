@@ -1,0 +1,4 @@
+TFs: 802  genes: 16195  motif edges: 1932852  PPI edges: 83048 
+
+== GTEx : 564 samples; started 2026-12-10 23:18:14 
+[1] "Initializing and validating"

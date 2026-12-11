@@ -1,0 +1,218 @@
+# LUAD & LUSC vs. GTEx lung: procedure log
+
+Written step by step as the analysis runs. Every decision below was confirmed by the team before the step was executed.
+Nothing has been pushed or published anywhere; all outputs are local under `analysis/`.
+
+## 0. Environment
+
+- Host: `erishpc-compute-016`, 2 cores. R 4.5.3, conda env `/data/pinello/SHARED_SOFTWARE/envs/za145_envs/bst280`.
+- Present before the analysis: DESeq2 1.50.2, SummarizedExperiment 1.40.0, ggplot2 4.0.4, dplyr 1.2.1, matrixStats 1.5.0.
+- Installed for the analysis (decision: install into `bst280`), channels `conda-forge` then `bioconda`:
+  `mamba install -y -p <env> -c conda-forge -c bioconda r-wgcna bioconductor-limma bioconductor-edger bioconductor-clusterprofiler bioconductor-fgsea r-msigdbr bioconductor-org.hs.eg.db r-pheatmap bioconductor-complexheatmap bioconductor-sva bioconductor-reactomepa bioconductor-pandar bioconductor-netzoor r-irkernel jupyterlab nbconvert r-ggrepel r-cluster r-uwot`
+- Notebook: R (IRkernel), `analysis/LUAD_LUSC_GTEx_analysis.ipynb`.
+
+## 1. Data inventory (read-only inspection)
+
+Tools: `readRDS()`, `SummarizedExperiment::assay()/colData()/rowData()/rowRanges()`, defaults.
+
+| | LUAD | LUSC | GTEx lung |
+|---|---|---|---|
+| File | `tcga_cancer/tcga_luad.rds` | `tcga_cancer/tcga_lusc.rds` | `gtex_normal/gtex_lung.rds` |
+| Samples | 515 | 498 | 604 |
+| Genes | 39,630 | 41,223 | 38,146 |
+| Sample type | all Primary Tumor | all Primary Tumor | all Lung |
+| Sex | 277 F / 238 M | 130 F / 368 M | 196 F / 408 M |
+| Age | years, 20 missing | years, 13 missing | 10-year bins, 0 missing |
+| Stage "not reported" | 8 | 4 | n/a |
+| Min. uniquely mapped reads | 57.5% | 32.0% | 20.9% |
+
+Findings:
+
+- Assays: `raw_counts`, `logtpm`. No NA in either assay in any file.
+- `raw_counts` are recount3 base-pair coverage sums (column sums about 5e9), not read counts.
+- `logtpm` is natural log: `sum(exp(logtpm) - 1)` is about 1e6 per sample, so the assay is ln(TPM + 1).
+- 33,089 genes are shared by the three files (versioned Ensembl IDs); 17,443 are protein-coding, 37 are on chrM.
+- GTEx: 40 samples flagged `smafrze == "EXCLUDE"`; 2 non-TruSeq libraries and all 5 duplicate-donor samples are among those 40.
+- TCGA: one sample per patient, no FFPE, single centre (UNC), no adjacent-normal samples.
+- Tumor vs. normal is completely confounded with study (TCGA vs. GTEx; about 48 bp vs. 76 bp mates). This cannot be batch-corrected and limits interpretation of every tumor-vs-normal contrast.
+
+## 2. Decisions for preprocessing (confirmed)
+
+| Question | Decision |
+|---|---|
+| Expression values for DE | Use `logtpm` with limma (not DESeq2 on `raw_counts`). This departs from the proposal's DESeq2. |
+| GTEx `EXCLUDE` samples | Drop all 40, keeping 564. |
+| Gene types | Protein-coding only; mitochondrial genes removed. |
+| Low-expression filter | Keep a gene if TPM > 1 (ln(TPM+1) > ln 2 = 0.693) in at least 20% of samples of at least one group. |
+| Normalization | `logtpm` used unchanged (natural log). DE cut-off |log2FC| > 1 is applied as |ln FC| > 0.693. |
+| Low unique-mapping samples (< 70%: 25 GTEx, 1 LUAD, 1 LUSC) | Keep, flag on plots, decide after PCA. |
+
+## 3. Decisions for exploratory analysis (confirmed)
+
+| Question | Decision |
+|---|---|
+| Highly variable genes | Top 2,000 by variance of ln(TPM+1) across all samples. |
+| PCA | `prcomp(center = TRUE, scale. = FALSE)`. |
+| Hierarchical clustering | Distance 1 - Pearson correlation, linkage `ward.D2`, for samples and genes. |
+| k-means | k = 2 to 6, `nstart = 25`, `iter.max = 100`, seed 280; silhouette width and adjusted Rand index against LUAD/LUSC/GTEx labels. |
+| Outlier nomination | Rule A: more than 3 MAD from own group's centre on PC1 to PC5, or clustering with another group. Rule B: mean within-group Pearson correlation more than 3 SD below the group mean. Report both and the overlap. Nothing is removed without confirmation. |
+
+## 4. Preprocessing and exploratory analysis: results
+
+Script: `scripts/01_preprocess_eda.R`; log: `results/01_log.txt`.
+
+Tools and parameters:
+
+- Gene filter: `gene_type == "protein_coding"`, `seqnames != "chrM"`, `rowMeans(logtpm > log(2)) >= 0.20` in at least one group.
+- HVGs: `matrixStats::rowVars()`, top 2,000.
+- PCA: `stats::prcomp(t(X[hvg, ]), center = TRUE, scale. = FALSE)`.
+- PC-covariate association: `lm(PC ~ covariate)`, R-squared and F-test p-value, PC1 to PC5.
+- Hierarchical clustering: `as.dist(1 - cor(x))` (Pearson), `hclust(method = "ward.D2")`; `cutree(k = 3)`.
+- Heatmap: `pheatmap` 1.0.13, row z-scores clipped to [-3, 3], supplied `hclust` trees.
+- k-means: `kmeans(centers = k, nstart = 25, iter.max = 100)`, k = 2..6, `set.seed(280)`, on the 2,000-HVG matrix; `cluster::silhouette()` on Euclidean distance; adjusted Rand index against the group label.
+- Outlier rule A: |PC - group median| / `mad()` > 3 on any of PC1..PC5, or membership of a k = 3 cluster (k-means or hclust) whose majority group differs from the sample's label.
+- Outlier rule B: mean within-group Pearson correlation over all filtered genes < group mean - 3 SD.
+
+Results:
+
+- Samples: 515 LUAD, 498 LUSC, 564 GTEx (1,577).
+- Genes: 33,089 shared -> 17,443 protein-coding -> 17,430 non-mitochondrial -> 16,263 expressed. 13 duplicated gene symbols remain.
+- Variance explained: PC1 41.7%, PC2 11.0%, PC3 4.3%, PC4 2.9%, PC5 2.4%.
+- PC1 separates GTEx from tumors (R-squared with group 0.92, with study 0.84); PC2 separates LUAD from LUSC (R-squared 0.75).
+- Sex: R-squared 0.07 on PC2 over all samples (LUSC is 74% male). Stage: at most 0.02 within tumors. Unique-mapping rate: at most 0.05 anywhere.
+- Within GTEx, RIN explains 37% of PC2 and 29% of PC3; chrM read fraction explains 26% of PC2.
+- TCGA batch number is nested within cohort (R-squared with PC2 0.79 vs 0.78 for group), so it cannot be separated from LUAD/LUSC.
+- Hierarchical clustering at k = 3: GTEx 562/564 in one cluster; LUAD 505/515 in one; LUSC 439/498 in one (59 LUSC with LUAD).
+- k-means: silhouette 0.323 (k=2), 0.289 (k=3), 0.243 (k=4), 0.150 (k=5), 0.116 (k=6); ARI vs labels 0.584, 0.887, 0.790, 0.621, 0.519. k = 3 recovers the labels best.
+- k-means k = 3: all 564 GTEx together, plus 4 LUAD and 2 LUSC; 12 LUAD in the LUSC cluster, 47 LUSC in the LUAD cluster.
+- Outlier nominations (GTEx / LUAD / LUSC): rule A 3-MAD 9 / 17 / 31; rule A cluster mismatch 2 / 20 / 66; rule B 10 / 5 / 4; A and B 3 / 1 / 4; any rule 17 / 31 / 70.
+- Low-mapping samples: the 25 GTEx ones have mean within-group correlation 0.911 (other GTEx 0.909) and none sits apart; only 1 is nominated by any rule. The LUAD one (TCGA-44-3917, 57.5%) is nominated by A and B. The LUSC one (32.0%) is not nominated.
+
+Figures: `figures/01_pca_group_PC1_PC2.png`, `01_pca_group_PC3_PC4.png`, `01_pca_sex_PC1_PC2.png`, `01_pca_scree.png`, `01_heatmap_hvg.png`, `01_pca_outlier_candidates.png`.
+Tables: `results/01_sample_table_with_outlier_flags.csv`, `01_pc_covariate_association.csv`, `01_kmeans_summary.csv`.
+
+Note: `sva` in the env fails to load ("installed before R 4.0.0"), so ComBat is unavailable unless it is reinstalled.
+
+
+## 5. k-means figures
+
+Script: `scripts/02_plot_kmeans.R` (ggplot2; reads `results/01_kmeans_summary.csv` and the km2..km6 columns of `results/01_sample_table_with_outlier_flags.csv`; no re-clustering).
+
+- `figures/02_kmeans_metrics_vs_k.png`: silhouette, ARI and total within-cluster SS against k.
+- `figures/02_kmeans_pca_by_k.png`: PC1/PC2 coloured by cluster for each k, shape = group.
+- `figures/02_kmeans_k3_pca.png`: k = 3 on PC1/PC2; the 65 samples in a cluster led by another group are ringed (16 LUAD, 49 LUSC, 0 GTEx).
+- `figures/02_kmeans_contingency.png`: cluster x group counts for each k.
+
+## 5. Decisions after exploratory analysis (confirmed)
+
+| Question | Decision |
+|---|---|
+| Outlier removal | Remove none; all 1,577 samples kept. Flags stay in `results/01_sample_table_with_outlier_flags.csv`. |
+| Tumors clustering with the other subtype (46 by both methods) | Keep with the TCGA pathology label. |
+| Covariates | `~ 0 + group + sex`. No age (missing for 33 tumors, binned in GTEx), no stage (tumor only), no batch correction (study and batch inseparable from group). |
+| limma settings | limma-trend: `eBayes(trend = TRUE, robust = TRUE)`; contrasts LUAD - GTEx and LUSC - GTEx; BH FDR < 0.05 and |log2FC| > 1. |
+
+## 6. Differential expression: results (proposal II.a, II.b)
+
+Scripts: `scripts/02_differential_expression.R`, `scripts/02b_direct_subtype_contrast.R`; logs `results/02_log.txt`, `results/02b_log.txt`.
+
+Tools and parameters:
+
+- `limma` 3.68.5: `lmFit(X, design)`; `makeContrasts()`; `contrasts.fit()`; `eBayes(trend = TRUE, robust = TRUE)`; `topTable(number = Inf, adjust.method = "BH", sort.by = "none")`.
+- Input is ln(TPM+1); coefficients divided by ln(2) to report log2FC.
+- DEG PCA: `prcomp(center = TRUE, scale. = FALSE)` on all DEGs.
+- DEG clustering: 1 - Pearson, `hclust(method = "ward.D2")`; sample k-means k = 2..6 and gene k-means k = 2..8 on row z-scores (`nstart = 25`, `iter.max = 100`, seed 280).
+- Volcano plots: `ggplot2` + `ggrepel::geom_text_repel(max.overlaps = 30)`, top 20 DEGs by |log2FC| labelled.
+
+Results:
+
+| | LUAD vs GTEx | LUSC vs GTEx | LUAD vs LUSC |
+|---|---|---|---|
+| FDR < 0.05, no fold-change cut | 14,910 | 15,193 | 13,494 |
+| Up, with fold-change cut | 1,013 | 1,614 | 574 (LUAD > LUSC) |
+| Down, with fold-change cut | 2,801 | 3,313 | 671 (LUSC > LUAD) |
+
+- Proposal classes: 3,089 shared same direction, 30 shared opposite direction, 695 LUAD-specific, 1,808 LUSC-specific; 5,622 DEGs in total. Jaccard overlap of the two DEG lists 0.555. log2FC correlation between the two contrasts 0.843.
+- 579 of 695 LUAD-specific and 1,538 of 1,808 LUSC-specific genes are FDR < 0.05 in the same direction in the other subtype and fail only the fold-change cut.
+- About 92% of genes pass FDR < 0.05 in each tumor-vs-GTEx contrast, consistent with the TCGA-vs-GTEx study difference adding to biology.
+- DEG PCA: PC1 44.1%, PC2 9.9%; group R-squared 0.916 and 0.723.
+- Sample clustering on DEGs: k-means k = 3 ARI 0.896; hclust k = 3 ARI 0.801.
+- Gene k-means silhouette: 0.581 (k=2), 0.471 (k=3), 0.227 (k=4). At k = 3 the clusters are: high in LUAD (473 genes), high in LUSC (1,675), high in normal lung (3,474).
+
+Decision (confirmed): add a direct LUAD - LUSC contrast and report strict subtype-specific lists.
+Strict rule: proposal class is subtype-specific, and LUAD - LUSC has FDR < 0.05 and |log2FC| > 1 in the direction of that subtype's own change.
+
+- Strict lists: LUAD-specific 135 up / 78 down; LUSC-specific 325 up / 205 down; 30 opposite-direction genes. 32 strict-specific genes are on chrX/chrY.
+- 262 shared same-direction DEGs also differ in magnitude between subtypes.
+- LUSC-specific up: KRT5, CALML3, KRT6B, DSG3, KRT14, TP63. LUSC-specific down: SFTA2, NKX2-1, SFTA3, SLC34A2, SFTPB, KRT7.
+- LUAD-specific up: XAGE1B, SPINK1, XAGE1A, CLDN3, SPDEF, MUC21, MUC5B.
+
+Tables: `results/02_limma_LUAD_vs_GTEx.csv`, `02_limma_LUSC_vs_GTEx.csv`, `02_limma_LUAD_vs_LUSC.csv`, `02_DEG_classification.csv`.
+Figures: `figures/02_volcano_*.png`, `02_log2FC_LUAD_vs_LUSC.png`, `02_pca_DEGs.png`, `02_heatmap_DEGs.png`.
+
+## 7. WGCNA soft threshold (proposal III.a)
+
+Decisions (confirmed): genes = all 5,622 DEGs in both networks; signed network, `bicor` with `maxPOutliers = 0.1`; power = lowest with scale-free signed R-squared >= 0.80 per subtype; module detection with default parameters.
+
+Script: `scripts/03a_wgcna_soft_threshold.R`. Tool: `WGCNA` 1.74 `pickSoftThreshold(powerVector = 1:20, networkType = "signed", corFnc = "bicor", corOptions = list(maxPOutliers = 0.1))`; `goodSamplesGenes()` defaults.
+
+- LUAD (515 x 5,622): `goodSamplesGenes` all OK. R-squared 0.694 at power 12, 0.830 at 13, 0.873 at 14. Selected power 13 (mean connectivity 19.1).
+- LUSC (498 x 5,622): all OK. R-squared 0.772 at power 11, 0.862 at 12, 0.893 at 13. Selected power 12 (mean connectivity 23.5).
+- 30 genes in LUAD and 13 in LUSC have MAD = 0 (zero TPM in over half the samples); `bicor` falls back to Pearson for these.
+
+Table: `results/03_wgcna_soft_threshold.csv`. Figure: `figures/03_wgcna_soft_threshold.png`.
+
+## 8. WGCNA modules and hub genes (proposal III.a)
+
+Decisions (confirmed): `blockwiseModules` function defaults with a single block; power 13 for LUAD and 12 for LUSC; hub = kME > 0.8 with the top 10 per module reported.
+The call of modules as subtype-specific or common is postponed until the module enrichment results exist; it will be decided from enrichment plus the overlap test together.
+
+Script: `scripts/03b_wgcna_modules.R`; log `results/03b_log.txt`.
+
+Tools and parameters (`WGCNA` 1.74):
+
+- `blockwiseModules(power = 13 | 12, networkType = "signed", TOMType = "signed", corType = "bicor", maxPOutliers = 0.1, minModuleSize = 20, mergeCutHeight = 0.15, deepSplit = 2, pamRespectsDendro = TRUE, maxBlockSize = 6000, numericLabels = TRUE, randomSeed = 280)`.
+- `moduleEigengenes()` defaults; kME = `bicor(expression, eigengenes, maxPOutliers = 0.1)`; a gene's kME is taken against its own module.
+- Module overlap (descriptive only): Jaccard index and `phyper(k - 1, n_LUSC, N - n_LUSC, n_LUAD, lower.tail = FALSE)` with N = 5,622, BH over 144 module pairs. Grey excluded.
+
+Results:
+
+- LUAD: 12 modules, 921 unassigned (grey) genes. LUSC: 12 modules, 555 unassigned.
+- Module colours are assigned independently in each network, so the same colour does not mean the same module.
+
+| LUAD module | Genes | Hubs | Top hubs | Best LUSC match (Jaccard) |
+|---|---|---|---|---|
+| turquoise | 1,003 | 124 | KPNA2, KIF23, CKAP2L, EXO1, CENPA | blue (0.638) |
+| blue | 907 | 75 | NPIPA1, TUBGCP6, NXF1, LENG8 | turquoise (0.567) |
+| brown | 661 | 7 | RAPGEF2, FYCO1, VPS13D, DOCK9, MACF1 | turquoise (0.174) |
+| yellow | 607 | 102 | NCKAP1L, CD4, LAIR1, MNDA, ITGAM | yellow (0.459) |
+| green | 446 | 22 | ADH1B, INMT, SCN4B, ABCA8, TCF21 | brown (0.205) |
+| red | 314 | 56 | MSRB3, PRKG1, ZEB1, MYLK, PDGFRB | green (0.369) |
+| black | 256 | 43 | RHOJ, CDH5, CD34, ROBO4, TIE1 | brown (0.197) |
+| pink | 127 | 21 | COL3A1, COL1A1, ADAM12, MMP2, THY1 | green (0.177) |
+| magenta | 116 | 35 | CD247, ITGAL, ZAP70, ACAP1 | yellow (0.173) |
+| purple | 115 | 27 | DNAI1, CFAP52, ZBBX, TEKT1, RSPH4A | tan (0.602) |
+| greenyellow | 86 | 22 | PCDHG cluster genes | black (0.159) |
+| tan | 63 | 1 | TRIM16L | greenyellow (0.247) |
+
+| LUSC module | Genes | Hubs | Top hubs | Best LUAD match (Jaccard) |
+|---|---|---|---|---|
+| turquoise | 1,224 | 37 | NKTR, RBM6, NPIPA1, GIGYF1, RBM5 | blue (0.567) |
+| blue | 753 | 14 | BUB1, CDC6, NCAPH, CDC25A, SGO1 | turquoise (0.638) |
+| brown | 669 | 16 | A2M, CDH5, DLC1, ACVRL1, RHOJ | green (0.205) |
+| yellow | 630 | 158 | DOCK2, NCKAP1L, PTPRC, WAS, IL10RA | yellow (0.459) |
+| green | 399 | 84 | PDGFRB, TIMP2, LAMA4, BGN, COL8A1 | red (0.369) |
+| red | 275 | 1 | KRT6C | turquoise (0.036, FDR 1.0) |
+| black | 250 | 16 | ACTN1, PCDHG cluster genes | greenyellow (0.159) |
+| pink | 244 | 32 | SFTA3, AQP4, SFTA2, FOLR1, NKX2-1 | green (0.137) |
+| magenta | 220 | 4 | ABCC5, SOX2, NTRK2, FOXE1 | tan (0.068) |
+| purple | 197 | 11 | FXR1, PSMD2, PRKCI, DCUN1D1 | turquoise (0.090) |
+| greenyellow | 124 | 15 | SRXN1, CYP4F3, CYP4F11, SLC7A11, ME1 | tan (0.247) |
+| tan | 82 | 10 | ZMYND10, DNAI1, RSPH1, CFAP65 | purple (0.602) |
+
+- Strict LUSC-specific DEGs concentrate in LUSC red (106), pink (84), magenta (72) and purple (53).
+- Strict LUAD-specific DEGs are spread thinly: the most in any LUAD module is 23 (brown); 122 sit in LUAD grey.
+- `bicor` used Pearson for the zero-MAD genes (30 in LUAD, 13 in LUSC), as warned.
+
+Tables: `results/03_wgcna_{LUAD,LUSC}_gene_modules.csv`, `03_wgcna_{LUAD,LUSC}_eigengenes.csv`, `03_wgcna_module_summary.csv`, `03_wgcna_module_overlap.csv`.
+Figures: `figures/03_wgcna_{LUAD,LUSC}_dendrogram.png`, `03_wgcna_module_overlap_jaccard.png`.
