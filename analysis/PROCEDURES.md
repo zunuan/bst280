@@ -216,3 +216,84 @@ Results:
 
 Tables: `results/03_wgcna_{LUAD,LUSC}_gene_modules.csv`, `03_wgcna_{LUAD,LUSC}_eigengenes.csv`, `03_wgcna_module_summary.csv`, `03_wgcna_module_overlap.csv`.
 Figures: `figures/03_wgcna_{LUAD,LUSC}_dendrogram.png`, `03_wgcna_module_overlap_jaccard.png`.
+
+Module network graph (visualisation only; script `scripts/03c_wgcna_module_network.R`, log `results/03c_log.txt`):
+
+- Signed TOM recomputed with `TOMsimilarityFromExpr()` and the same parameters as `blockwiseModules` above (TOM is not saved by 03b).
+- Nodes = top 10 genes by kME in each non-grey module (120 per subtype). Edges = each gene's 4 strongest TOM neighbours among those genes (union). Layout `igraph` Fruchterman-Reingold weighted by TOM, seed 280. Legend labels = top module pathway from section 10.
+- LUAD: 353 edges, 93% within-module. LUSC: 364 edges, 95% within-module.
+
+Table: `results/03_wgcna_module_network_edges.csv`. Figures: `figures/03_wgcna_{LUAD,LUSC}_module_network.png`.
+
+## 9. PANDA regulatory networks (proposal III.b): setup
+
+Decisions (confirmed): 16,195 expressed genes with a motif entry as targets; the 802 TFs that pass the expression filter; `netZooR::panda()` defaults with `mode = "intersection"`; all samples per group (564 GTEx, 515 LUAD, 498 LUSC); differential TFs = top 20 gained and top 20 lost by targeting-score difference in each tumor-vs-GTEx comparison; a TF's target set = genes in the top (or bottom) 5% of that TF's edge-weight difference.
+
+Script: `scripts/04a_panda_networks.R`. Tool: `netZooR` 1.14.2 `panda(motif, expr, ppi, alpha = 0.1, hamming = 0.001, cor.method = "pearson", zScale = TRUE, mode = "intersection", output = "regulatory", progress = TRUE)`.
+
+- Inputs after restriction: 802 TFs, 16,195 genes, 1,932,852 motif edges, 83,048 protein-interaction edges. Expression rows renamed to unversioned Ensembl IDs to match the motif file.
+- Checking the available PANDA functions made `reticulate` download a private Python 3.11 and numpy to `~/.cache/uv` (126 MB). Not used by the analysis.
+
+## 10. Enrichment: gene sets, module over-representation, DE GSEA (proposal III.c and deferred II.c)
+
+Decisions (confirmed): MSigDB GOBP (`C5 GO:BP`), KEGG legacy (`C2 CP:KEGG_LEGACY`), Reactome (`C2 CP:REACTOME`); background matched to each analysis (5,622 DEGs for modules, 16,195 PANDA genes for TF targets); rankings = limma t for LUAD vs GTEx and LUSC vs GTEx, plus gene targeting difference for the same two comparisons (no LUAD vs LUSC ranking); set size 15 to 500; BH FDR < 0.05 within each collection and list.
+
+Scripts: `scripts/05a_enrichment_modules_DE.R`, `scripts/05b_module_comparison_table.R`; log `results/05a_log.txt`.
+
+Tools and parameters:
+
+- `msigdbr` 26.1.1, MSigDB 2026.1.Hs, `ensembl_gene` identifiers: 7,538 GOBP, 186 KEGG, 1,839 Reactome sets. Local copy: `results/05_msigdb_gene_sets.rds`.
+- Over-representation: `clusterProfiler` 4.18.4 `enricher(gene, universe, TERM2GENE, minGSSize = 15, maxGSSize = 500, pAdjustMethod = "BH", pvalueCutoff = 1, qvalueCutoff = 1)`, then FDR < 0.05. `enricher` drops background genes that have no annotation in the collection (annotated: 4,899 GOBP, 1,643 KEGG, 3,396 Reactome of 5,622).
+- GSEA: `fgsea` 1.36.2 `fgseaMultilevel(pathways, stats, minSize = 15, maxSize = 500, eps = 0, nproc = 1)`, `set.seed(280)`; stats = limma moderated t over 16,263 genes.
+
+Module results (top pathway; number of significant pathways):
+
+| LUAD module | Top pathway | Significant | LUSC module | Top pathway | Significant |
+|---|---|---|---|---|---|
+| turquoise | Cell cycle | 428 | blue | Cell cycle | 406 |
+| blue | mRNA processing | 16 | turquoise | RNA splicing | 35 |
+| yellow | Regulation of immune response | 482 | yellow | Regulation of immune response | 510 |
+| purple | Cilium movement | 25 | tan | Cilium movement | 32 |
+| pink | Extracellular matrix organization | 211 | green | Extracellular matrix organization | 228 |
+| black | Vasculature development | 138 | brown | Vasculature development | 138 |
+| tan | Ketone metabolism, NFE2L2 targets | 99 | greenyellow | NFE2L2 nuclear events | 61 |
+| greenyellow | Homophilic cell adhesion | 2 | black | Homophilic cell adhesion | 15 |
+| magenta | Lymphocyte activation | 173 | red | Cornified envelope, keratinization | 29 |
+| red | Vasculature and muscle development | 222 | pink | Surfactant metabolism | 9 |
+| brown | Rho GTPase cycle | 131 | magenta | Xenobiotic metabolism (cytochrome P450) | 75 |
+| green | Neuroactive ligand-receptor interaction | 62 | purple | Signaling by ROBO receptors | 2 |
+
+Rows pair modules by similar function where one exists; the last four rows are not counterparts of each other.
+Evidence table for the common / specific call (gene Jaccard, hypergeometric FDR, pathway Jaccard): `results/05_module_comparison_evidence.csv`.
+
+DE GSEA results:
+
+- Sets tested per ranking: 3,902 GOBP, 172 KEGG, 1,108 Reactome.
+- Significant, LUAD vs GTEx: 331 up, 704 down. LUSC vs GTEx: 679 up, 772 down.
+- Up in both: mitochondrial translation, DNA replication, cell-cycle checkpoints; LUSC also keratinization and cornified envelope. Down in both: muscle contraction, vasculogenesis, lymph vessel development.
+- NES correlation LUAD vs LUSC 0.871 over 5,067 sets; 837 significant in both in the same direction, 0 in opposite directions, 198 LUAD only, 531 LUSC only.
+- Missing values: `fgseaMultilevel` returned NA p-values for 112 sets in LUAD (79 GOBP, 2 KEGG, 31 Reactome) and 13 in LUSC (12 GOBP, 1 Reactome). All have positive enrichment scores and 139 to 498 genes, and include cell-cycle and translation sets. Cause: the t-statistics are unbalanced (LUAD 6,640 positive vs 9,623 negative, median -4.33; LUSC median -4.77).
+
+Tables: `results/05_module_ORA_all.csv`, `05_module_ORA_significant.csv`, `05_GSEA_DE.csv`.
+
+## 11. Decisions after enrichment (confirmed) and module review material
+
+| Question | Decision |
+|---|---|
+| `fgsea` sets without a p-value (112 LUAD, 13 LUSC) | Leave as missing; reported as not tested. |
+| Calling modules common or subtype-specific | By manual review of pathway results and gene content. Jaccard and hypergeometric values are supplementary, not thresholds. |
+| Notebook | Executed, with heavy steps cached to result files. |
+
+Scripts: `scripts/05b_module_comparison_table.R`, `scripts/05c_module_review_sheet.R`.
+Review material: `results/05_module_review_sheet.md` (per module: top genes by kME, DEG content, top pathways per collection, closest module in the other subtype, shared hubs, shared and unique pathways, where its genes sit in the other network).
+
+Extra check made during the review (hypergeometric test of each module's genes per chromosome, `phyper`, flagged if over 20% on one chromosome and p < 1e-5):
+
+- LUSC purple: 73 of 197 genes (37%) on chr3 between 96.9 and 197.0 Mb (background 6.7%, p = 1.5e-37); 10 of 11 hubs are there (FXR1, PSMD2, PRKCI, DCUN1D1, ACTL6A). Consistent with the 3q copy-number gain typical of LUSC, which would explain the near absence of pathway enrichment.
+- LUAD greenyellow: 26 of 86 genes (30%) on chr5 at 141.3 to 141.8 Mb (p = 5.9e-16); all 22 hubs are protocadherin-gamma cluster genes there.
+
+## 12. PANDA run 1: failed (out of memory)
+
+- `scripts/04a_panda_networks.R` was killed by the kernel during "Normalizing networks..." on the first network (GTEx). `dmesg`: "Memory cgroup out of memory: Killed process (R) anon-rss 10.8 GB".
+- The interactive SLURM job (12262990, partition `normal`) has 2 CPUs, 10,736 MB memory and a 4-hour limit ending 2026-12-11 01:16.
+- No PANDA output exists yet. Nothing else was affected.
