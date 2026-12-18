@@ -1,0 +1,5 @@
+"version","contrast","sets_with_both_results","sig_PANDA","sig_DE","sig_both","expected_both","odds_ratio","fisher_p","same_direction","opposite","agreement","opposite_PANDA_neg_DE_pos","opposite_histone_or_HLA","sig_both_excl_hh","same_direction_excl_hh","agreement_excl_hh","PANDA_only","PANDA_only_histone_or_HLA","PANDA_only_top_n","PANDA_only_top_n_histone_or_HLA","unavailable"
+"original","LUAD_vs_GTEx",4678,285,822,91,50.0790936297563,2.34931763519375,9.83684292106862e-10,85,6,0.934065934065934,6,4,85,83,0.976470588235294,194,67,20,20,504
+"original","LUSC_vs_GTEx",4865,644,1243,367,164.541007194245,5.0570154550995,1.64325281487936e-75,331,36,0.901907356948229,36,33,323,320,0.990712074303406,277,61,20,19,317
+"missing_sets_retested","LUAD_vs_GTEx",5089,508,1046,181,104.415012772647,2.37739621780866,7.51568599585018e-17,170,11,0.939226519337017,11,8,171,168,0.982456140350877,327,96,20,15,93
+"missing_sets_retested","LUSC_vs_GTEx",5139,805,1429,488,223.846079003697,5.54847287692639,4.57524608536587e-102,441,47,0.903688524590164,47,35,442,430,0.972850678733032,317,62,20,16,43
