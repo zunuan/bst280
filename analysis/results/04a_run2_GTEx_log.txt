@@ -1,0 +1,51 @@
+TFs: 802  genes: 16195  motif edges: 1932852  PPI edges: 83048 
+
+== GTEx : 564 samples; started 2026-12-13 04:38:35 
+[1] "Initializing and validating"
+[1] "Verified sufficient samples"
+[1] "Normalizing networks..."
+[1] "Learning Network..."
+[1] "Using tanimoto similarity"
+Iteration0: hamming distance =2.31701
+Iteration1: hamming distance =0.54362
+Iteration2: hamming distance =0.40081
+Iteration3: hamming distance =0.34315
+Iteration4: hamming distance =0.30448
+Iteration5: hamming distance =0.27214
+Iteration6: hamming distance =0.24272
+Iteration7: hamming distance =0.21533
+Iteration8: hamming distance =0.18982
+Iteration9: hamming distance =0.16626
+Iteration10: hamming distance =0.14473
+Iteration11: hamming distance =0.12527
+Iteration12: hamming distance =0.10788
+Iteration13: hamming distance =0.09247
+Iteration14: hamming distance =0.07893
+Iteration15: hamming distance =0.06713
+Iteration16: hamming distance =0.05689
+Iteration17: hamming distance =0.04807
+Iteration18: hamming distance =0.0405
+Iteration19: hamming distance =0.03405
+Iteration20: hamming distance =0.02855
+Iteration21: hamming distance =0.0239
+Iteration22: hamming distance =0.01996
+Iteration23: hamming distance =0.01664
+Iteration24: hamming distance =0.01386
+Iteration25: hamming distance =0.01152
+Iteration26: hamming distance =0.00957
+Iteration27: hamming distance =0.00793
+Iteration28: hamming distance =0.00657
+Iteration29: hamming distance =0.00544
+Iteration30: hamming distance =0.0045
+Iteration31: hamming distance =0.00371
+Iteration32: hamming distance =0.00306
+Iteration33: hamming distance =0.00253
+Iteration34: hamming distance =0.00208
+Iteration35: hamming distance =0.00172
+Iteration36: hamming distance =0.00141
+Iteration37: hamming distance =0.00116
+Iteration38: hamming distance =0.00096
+Successfully ran PANDA on 16195 Genes and 802 TFs.
+Time elapsed:2124.68seconds.
+GTEx regNet dim: 802 16195  range: -6.68 14.17  elapsed min: 63.1 
+exit 0; peak RSS GB: 28.0

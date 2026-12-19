@@ -1,0 +1,162 @@
+04b started 2026-12-12 20:12:25 
+$n_null
+[1] 1000
+
+$seed
+[1] 280
+
+$top_n
+[1] 20
+
+$target_q
+[1] 0.05
+
+$fdr
+[1] 0.05
+
+$comparisons
+          LUAD           LUSC 
+"LUAD vs GTEx" "LUSC vs GTEx" 
+
+$candidates
+[1] "SOX2"   "FOXE1"  "HNF1B"  "TCF21"  "PKNOX2"
+
+PANDA networks: 802 TFs x 16195 genes
+Unique modules: LUAD:green (LUAD-specific), LUAD:brown (LUAD-specific), LUSC:red (LUSC-specific), LUSC:magenta (LUSC-specific), LUSC:purple (LUSC-specific), LUSC:pink (LUSC-specific) 
+Universe (WGCNA DE genes scored by PANDA): 5610 of 5622 
+
+== Gene-set null checks
+median |null skewness|: 0.058 ; 99th percentile: 0.194 
+Spearman rho, -log10 p (normal) vs -log10 p (empirical): 0.864 
+TFs at FDR < 0.05 (normal p) that also have empirical p <= 0.01: 6784 of 7181 
+
+== Per module x comparison: genes, TFs at FDR < 0.05 (gained / lost), top-20 TFs at FDR < 0.05
+       module   comparison n_genes sig_gained sig_lost top20_sig median_delta
+   LUAD:brown LUAD vs GTEx     659        349      424        40     -0.03890
+   LUAD:brown LUSC vs GTEx     659        314      436        40     -0.06860
+   LUAD:green LUAD vs GTEx     445        403      308        40      0.05660
+   LUAD:green LUSC vs GTEx     445        401      337        40      0.04480
+ LUSC:magenta LUAD vs GTEx     218        122       52        17      0.06630
+ LUSC:magenta LUSC vs GTEx     218        339      244        40      0.03500
+    LUSC:pink LUAD vs GTEx     243        381      125        40      0.08930
+    LUSC:pink LUSC vs GTEx     243        449      220        40      0.11800
+  LUSC:purple LUAD vs GTEx     197        335      288        40      0.03880
+  LUSC:purple LUSC vs GTEx     197        354      378        40      0.00779
+     LUSC:red LUAD vs GTEx     275        248       38        29      0.05680
+     LUSC:red LUSC vs GTEx     275        447      189        40      0.11900
+ sd_delta
+   0.5360
+   0.4010
+   0.2360
+   0.3420
+   0.0570
+   0.1650
+   0.1810
+   0.3430
+   0.1920
+   0.3500
+   0.0648
+   0.2050
+
+== Do the 802 TF changes on a module agree between LUAD and LUSC? Pearson r of LUAD change vs LUSC change
+  LUAD:green   LUAD:brown     LUSC:red LUSC:magenta  LUSC:purple    LUSC:pink 
+       0.973        0.943       -0.252        0.366        0.909        0.798 
+
+== Top 5 gained and lost TFs per module x comparison (delta, z, FDR; * = FDR < 0.05; [m] = gene of this module)
+LUAD:green | LUAD vs GTEx 
+   gained: RFX2 +0.369 z=16.8*; RFX8 +0.359 z=17.2*; EBF1 +0.351 z=13.7*; MSANTD3 +0.331 z=14.4*; RFX5 +0.318 z=20.6* 
+   lost:   ZNF571 -1.125 z=-12.7*; KLF7 -0.891 z=-16.1*; ZNF519 -0.880 z=-14.2*; ZNF770 -0.813 z=-10.9*; ZNF496 -0.799 z=-11.9* 
+LUAD:green | LUSC vs GTEx 
+   gained: CEBPB +0.458 z=13.0*; CEBPD +0.445 z=12.8*; CEBPG +0.442 z=12.8*; EBF1 +0.424 z=14.5*; CEBPA +0.410 z=12.0* 
+   lost:   ZNF571 -1.425 z=-13.3*; ZNF182 -1.134 z=-11.3*; ZNF570 -1.125 z=-12.1*; ZNF519 -1.123 z=-14.6*; ZNF613 -1.111 z=-11.6* 
+LUAD:brown | LUAD vs GTEx 
+   gained: ZNF287 +1.908 z=27.3*; ZNF235 +1.895 z=27.0*; ZNF571 +1.872 z=26.8*; ZNF487 +1.845 z=27.1*; PRDM6 +1.834 z=27.2* 
+   lost:   TIGD1 -0.729 z=-29.7*; TIGD2 -0.703 z=-28.7*; TET1 -0.672 z=-28.1*; ZNF385D -0.669 z=-28.3*; GATA2[m] -0.657 z=-27.8* 
+LUAD:brown | LUSC vs GTEx 
+   gained: ZNF571 +1.538 z=18.7*; ZNF467 +1.386 z=22.6*; ZNF774 +1.381 z=22.9*; ZNF432 +1.375 z=23.0*; ZNF180 +1.337 z=20.2* 
+   lost:   ZSCAN26 -0.557 z=-25.5*; TIGD1 -0.544 z=-23.0*; CEBPE -0.543 z=-25.3*; GATA6 -0.514 z=-24.0*; LHX4 -0.514 z=-25.3* 
+LUSC:red | LUAD vs GTEx 
+   gained: STAT2 +0.229 z=2.9*; ZNF71 +0.222 z=3.3*; IRF2 +0.217 z=4.3*; BARX2 +0.214 z=3.8*; ZNF136 +0.211 z=3.9* 
+   lost:   KLF7 -0.151 z=-1.8; KLF16 -0.134 z=-4.0*; SP4 -0.131 z=-2.9*; ZNF467 -0.131 z=-1.6; RFX5 -0.128 z=-8.3* 
+LUSC:red | LUSC vs GTEx 
+   gained: HIF1A +0.378 z=10.1*; GRHL1[m] +0.376 z=11.0*; GLI3 +0.351 z=12.2*; GLI2 +0.342 z=11.6*; ZNF692 +0.340 z=10.2* 
+   lost:   ZNF235 -0.965 z=-6.2*; PRDM6 -0.948 z=-6.5*; ZNF225 -0.921 z=-6.2*; ZNF287 -0.899 z=-5.8*; ZNF418 -0.873 z=-5.8* 
+LUSC:magenta | LUAD vs GTEx 
+   gained: SREBF1 +0.207 z=2.3; ZNF597 +0.173 z=3.9*; ELF5 +0.172 z=3.9*; ZNF100 +0.166 z=1.0; ZNF302 +0.159 z=2.0 
+   lost:   ZNF467 -0.240 z=-2.4; ZNF432 -0.214 z=-2.3; ZNF880 -0.190 z=-2.7*; ZNF287 -0.184 z=-0.8; ZNF235 -0.178 z=-0.7 
+LUSC:magenta | LUSC vs GTEx 
+   gained: ZNF441 +0.735 z=8.0*; ZNF100 +0.735 z=6.6*; ZNF571 +0.718 z=5.1*; ZNF519 +0.708 z=5.8*; NRF1 +0.693 z=11.4* 
+   lost:   ZNF398 -0.374 z=-6.5*; RFX5 -0.368 z=-17.8*; RFX1 -0.350 z=-16.3*; RFX3 -0.329 z=-17.6*; ZNF785 -0.327 z=-8.7* 
+LUSC:purple | LUAD vs GTEx 
+   gained: ZNF100 +0.650 z=6.9*; ZNF571 +0.636 z=4.8*; ZNF384 +0.562 z=6.2*; ZNF25 +0.555 z=6.3*; ZKSCAN2 +0.547 z=7.3* 
+   lost:   ZIC2[m] -0.248 z=-10.6*; ZNF586 -0.246 z=-9.1*; ZNF793 -0.209 z=-9.7*; ZNF101 -0.209 z=-11.1*; ZNF692 -0.206 z=-9.5* 
+LUSC:purple | LUSC vs GTEx 
+   gained: ZNF571 +1.570 z=9.9*; ZNF519 +1.381 z=10.8*; ZNF100 +1.330 z=11.8*; ZNF441 +1.186 z=11.9*; KLF7 +1.161 z=10.9* 
+   lost:   CEBPB -0.436 z=-9.2*; CEBPG -0.412 z=-8.8*; REL -0.408 z=-11.1*; CEBPD -0.407 z=-8.8*; EBF1 -0.399 z=-12.8* 
+LUSC:pink | LUAD vs GTEx 
+   gained: ZNF785 +0.650 z=9.4*; ZNF37A +0.641 z=11.1*; ZNF398 +0.593 z=7.1*; HKR1 +0.569 z=8.4*; ZNF596 +0.548 z=8.7* 
+   lost:   NRF1 -0.674 z=-11.6*; ZNF571 -0.561 z=-4.5*; ZNF496 -0.463 z=-5.0*; ZNF443 -0.454 z=-4.7*; ZNF418 -0.442 z=-3.0* 
+LUSC:pink | LUSC vs GTEx 
+   gained: ZNF785 +0.710 z=12.3*; ZNF398 +0.596 z=7.9*; ZNF37A +0.583 z=10.3*; EBF1 +0.539 z=13.4*; REL +0.512 z=12.4* 
+   lost:   ZNF571 -1.719 z=-11.4*; ZNF441 -1.457 z=-15.2*; KLF7 -1.432 z=-14.3*; ZNF770 -1.350 z=-10.8*; ZNF496 -1.323 z=-11.4* 
+
+== Module-member TFs: 101 distinct TFs in 108 TF-module pairs; 168 of 216 TF-module-comparison results at FDR < 0.05; 8 in a top 20
+
+== Highlighted candidates on their own module (delta, rank of 802 gained / lost, z, FDR)
+HNF1B   LUAD:brown    LUAD vs GTEx  delta +0.2563  rank gained 235 / lost 568  z  11.39  FDR 6.5e-30 
+HNF1B   LUAD:brown    LUSC vs GTEx  delta -0.0422  rank gained 375 / lost 428  z  -1.97  FDR 0.052 
+PKNOX2  LUAD:green    LUAD vs GTEx  delta +0.1191  rank gained 289 / lost 514  z   6.80  FDR 2.2e-11 
+PKNOX2  LUAD:green    LUSC vs GTEx  delta +0.0861  rank gained 359 / lost 444  z   5.74  FDR 1.3e-08 
+TCF21   LUAD:green    LUAD vs GTEx  delta +0.0915  rank gained 348 / lost 455  z   2.59  FDR 0.011 
+TCF21   LUAD:green    LUSC vs GTEx  delta +0.1764  rank gained 257 / lost 546  z   7.74  FDR 1.5e-14 
+FOXE1   LUSC:magenta  LUAD vs GTEx  delta +0.0849  rank gained 261 / lost 542  z   0.66  FDR 0.66 
+FOXE1   LUSC:magenta  LUSC vs GTEx  delta +0.2450  rank gained 104 / lost 699  z   4.62  FDR 8.5e-06 
+SOX2    LUSC:magenta  LUAD vs GTEx  delta +0.0789  rank gained 298 / lost 505  z   0.86  FDR 0.55 
+SOX2    LUSC:magenta  LUSC vs GTEx  delta +0.2055  rank gained 138 / lost 665  z   5.94  FDR 9.9e-09 
+HNF1B   LUSC:pink     LUAD vs GTEx  delta +0.1144  rank gained 343 / lost 460  z   2.27  FDR 0.038 
+HNF1B   LUSC:pink     LUSC vs GTEx  delta -0.0112  rank gained 539 / lost 264  z  -0.10  FDR 0.93 
+
+== Highlighted candidates: best rank on any of the 6 unique modules
+SOX2    best: LUSC:purple, LUAD vs GTEx, gained rank 121 (delta +0.3165, z 6.96, FDR 2.2e-11)
+FOXE1   best: LUSC:purple, LUAD vs GTEx, gained rank 49 (delta +0.4306, z 6.30, FDR 1.2e-09)
+HNF1B   best: LUSC:red, LUSC vs GTEx, lost rank 124 (delta -0.1292, z -3.91, FDR 0.00017)
+TCF21   best: LUSC:pink, LUSC vs GTEx, gained rank 29 (delta +0.4154, z 15.20, FDR 7.8e-51)
+PKNOX2  best: LUSC:pink, LUAD vs GTEx, gained rank 182 (delta +0.2154, z 10.54, FDR 6.5e-25)
+
+== Extra steps on the top TFs (union of top 20 gained + lost over the 6 modules)
+LUAD vs GTEx : 158 distinct top TFs; 34 are themselves DE ( 7 up, 27 down ); 124 are not DE
+   targets vs DEGs (Fisher): gained sets enriched at FDR < 0.05: 23 of 158 ; lost sets: 49 of 158 ; background DE share 23.5 %
+   targets onto modules: significant enrichments (FDR < 0.05, fold > 1): 1296 of 7584 tests; involving unique modules: 410 
+   modules most often enriched among top-TF targets: LUAD:magenta 134, LUAD:brown 125, LUSC:turquoise 102, LUSC:yellow 94, LUSC:purple 92, LUSC:red 81, LUSC:tan 76, LUAD:turquoise 72 
+LUSC vs GTEx : 131 distinct top TFs; 32 are themselves DE ( 8 up, 24 down ); 99 are not DE
+   targets vs DEGs (Fisher): gained sets enriched at FDR < 0.05: 63 of 131 ; lost sets: 47 of 131 ; background DE share 30.4 %
+   targets onto modules: significant enrichments (FDR < 0.05, fold > 1): 1539 of 6288 tests; involving unique modules: 399 
+   modules most often enriched among top-TF targets: LUSC:yellow 121, LUAD:magenta 120, LUAD:brown 118, LUAD:yellow 115, LUAD:turquoise 103, LUSC:turquoise 103, LUSC:purple 101, LUSC:blue 99 
+
+Figures written: 04b_scatter_LUAD_vs_LUSC_change.png, 04b_ranked_LUSC_red.png, 04b_ranked_LUSC_magenta.png, 04b_ranked_LUSC_purple.png, 04b_ranked_LUSC_pink.png, 04b_ranked_LUAD_green.png, 04b_ranked_LUAD_brown.png 
+04b finished 2026-12-12 20:12:48 ; elapsed min: 0.4 
+R version 4.5.3 (2026-03-11)
+Platform: x86_64-conda-linux-gnu
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS/LAPACK: /home/claude/tools/renv/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+
+locale:
+[1] C
+
+time zone: America/New_York
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] patchwork_1.3.2 ggrepel_0.9.8   ggplot2_4.0.5  
+
+loaded via a namespace (and not attached):
+ [1] labeling_0.4.3     RColorBrewer_1.1-3 R6_2.6.1           farver_2.1.2      
+ [5] gtable_0.3.6       glue_1.8.1         lifecycle_1.0.5    cli_3.6.6         
+ [9] S7_1.0.1           scales_1.4.0       grid_4.5.3         vctrs_0.7.3       
+[13] withr_3.0.3        compiler_4.5.3     tools_4.5.3        Rcpp_1.1.2        
+[17] rlang_1.3.0       

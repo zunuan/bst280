@@ -1,0 +1,52 @@
+TFs: 802  genes: 16195  motif edges: 1932852  PPI edges: 83048 
+
+== LUSC : 498 samples; started 2026-12-13 06:43:19 
+[1] "Initializing and validating"
+[1] "Verified sufficient samples"
+[1] "Normalizing networks..."
+[1] "Learning Network..."
+[1] "Using tanimoto similarity"
+Iteration0: hamming distance =2.75453
+Iteration1: hamming distance =0.59342
+Iteration2: hamming distance =0.44988
+Iteration3: hamming distance =0.39085
+Iteration4: hamming distance =0.34991
+Iteration5: hamming distance =0.31467
+Iteration6: hamming distance =0.28197
+Iteration7: hamming distance =0.25109
+Iteration8: hamming distance =0.22202
+Iteration9: hamming distance =0.19496
+Iteration10: hamming distance =0.1701
+Iteration11: hamming distance =0.14752
+Iteration12: hamming distance =0.12725
+Iteration13: hamming distance =0.10924
+Iteration14: hamming distance =0.09337
+Iteration15: hamming distance =0.0795
+Iteration16: hamming distance =0.06745
+Iteration17: hamming distance =0.05705
+Iteration18: hamming distance =0.04811
+Iteration19: hamming distance =0.04047
+Iteration20: hamming distance =0.03397
+Iteration21: hamming distance =0.02844
+Iteration22: hamming distance =0.02377
+Iteration23: hamming distance =0.01984
+Iteration24: hamming distance =0.01652
+Iteration25: hamming distance =0.01374
+Iteration26: hamming distance =0.01142
+Iteration27: hamming distance =0.00947
+Iteration28: hamming distance =0.00785
+Iteration29: hamming distance =0.0065
+Iteration30: hamming distance =0.00537
+Iteration31: hamming distance =0.00444
+Iteration32: hamming distance =0.00366
+Iteration33: hamming distance =0.00302
+Iteration34: hamming distance =0.00249
+Iteration35: hamming distance =0.00205
+Iteration36: hamming distance =0.00169
+Iteration37: hamming distance =0.00139
+Iteration38: hamming distance =0.00114
+Iteration39: hamming distance =0.00094
+Successfully ran PANDA on 16195 Genes and 802 TFs.
+Time elapsed:2374.21seconds.
+LUSC regNet dim: 802 16195  range: -8.62 13.94  elapsed min: 61.4 
+exit 0; peak RSS GB: 27.9

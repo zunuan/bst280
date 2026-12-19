@@ -1,0 +1,53 @@
+TFs: 802  genes: 16195  motif edges: 1932852  PPI edges: 83048 
+
+== LUAD : 515 samples; started 2026-12-13 05:42:07 
+[1] "Initializing and validating"
+[1] "Verified sufficient samples"
+[1] "Normalizing networks..."
+[1] "Learning Network..."
+[1] "Using tanimoto similarity"
+Iteration0: hamming distance =3.06015
+Iteration1: hamming distance =0.60824
+Iteration2: hamming distance =0.47235
+Iteration3: hamming distance =0.4154
+Iteration4: hamming distance =0.37433
+Iteration5: hamming distance =0.3379
+Iteration6: hamming distance =0.30347
+Iteration7: hamming distance =0.27059
+Iteration8: hamming distance =0.23946
+Iteration9: hamming distance =0.21037
+Iteration10: hamming distance =0.18358
+Iteration11: hamming distance =0.15923
+Iteration12: hamming distance =0.13735
+Iteration13: hamming distance =0.1179
+Iteration14: hamming distance =0.10077
+Iteration15: hamming distance =0.08579
+Iteration16: hamming distance =0.07278
+Iteration17: hamming distance =0.06155
+Iteration18: hamming distance =0.0519
+Iteration19: hamming distance =0.04365
+Iteration20: hamming distance =0.03663
+Iteration21: hamming distance =0.03068
+Iteration22: hamming distance =0.02564
+Iteration23: hamming distance =0.02139
+Iteration24: hamming distance =0.01782
+Iteration25: hamming distance =0.01482
+Iteration26: hamming distance =0.01231
+Iteration27: hamming distance =0.01021
+Iteration28: hamming distance =0.00846
+Iteration29: hamming distance =0.007
+Iteration30: hamming distance =0.00579
+Iteration31: hamming distance =0.00479
+Iteration32: hamming distance =0.00395
+Iteration33: hamming distance =0.00326
+Iteration34: hamming distance =0.00269
+Iteration35: hamming distance =0.00221
+Iteration36: hamming distance =0.00182
+Iteration37: hamming distance =0.0015
+Iteration38: hamming distance =0.00123
+Iteration39: hamming distance =0.00101
+Iteration40: hamming distance =0.00083
+Successfully ran PANDA on 16195 Genes and 802 TFs.
+Time elapsed:2121.34seconds.
+LUAD regNet dim: 802 16195  range: -8.36 14.31  elapsed min: 61 
+exit 0; peak RSS GB: 27.9

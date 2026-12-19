@@ -1,0 +1,14 @@
+No.,LUSC module,Genes,Theme,Call,LUAD counterpart
+LUSC-1,turquoise,1224,RNA splicing,Common,LUAD-2
+LUSC-2,blue,753,Cell cycle,Common,LUAD-1
+LUSC-3,brown,669,Endothelium/normal-lung stroma,Common,"LUAD-7, part of LUAD-5"
+LUSC-4,yellow,630,Immune,Common,"LUAD-4, LUAD-9"
+LUSC-5,green,399,Stroma/ECM,Common,"LUAD-6, LUAD-8"
+LUSC-6,red,275,Keratinization,LUSC-specific,None
+LUSC-7,black,250,"Protocadherin cluster, focal adhesion",Common,LUAD-11
+LUSC-8,pink,244,Alveolar identity/surfactant,LUSC-specific,None
+LUSC-9,magenta,220,"SOX2, xenobiotic metabolism",LUSC-specific,None
+LUSC-10,purple,197,Chr3q genes,LUSC-specific,None
+LUSC-11,greenyellow,124,NRF2 stress response,Common,LUAD-12
+LUSC-12,tan,82,Motile cilia,Common,LUAD-10
+LUSC-0,grey,555,Unassigned,,

@@ -297,3 +297,78 @@ Extra check made during the review (hypergeometric test of each module's genes p
 - `scripts/04a_panda_networks.R` was killed by the kernel during "Normalizing networks..." on the first network (GTEx). `dmesg`: "Memory cgroup out of memory: Killed process (R) anon-rss 10.8 GB".
 - The interactive SLURM job (12262990, partition `normal`) has 2 CPUs, 10,736 MB memory and a 4-hour limit ending 2026-12-11 01:16.
 - No PANDA output exists yet. Nothing else was affected.
+
+## 13. Module calls: PROPOSED, awaiting team confirmation (proposal III.c)
+
+Script: `scripts/05d_module_preservation.R`; log `results/05d_log.txt`. Proposed calls with reasons: `results/05_module_calls_proposed.csv` (column `team_decision` left blank).
+
+- Added evidence: whether each module's genes remain co-expressed in the other subtype. Mean pairwise Pearson correlation in both subtypes, its z-score against 200 random same-size sets of the 5,622 DEGs (seed 280), and the correlation of the two correlation patterns. This is a simplified check, not `WGCNA::modulePreservation`.
+- Proposed: 18 common, 4 LUSC-specific (red, magenta, purple, pink), 2 unresolved (LUAD green, brown), no clear LUAD-specific module.
+- Weakest retention in the other subtype: LUSC magenta (z 0.5), red (z 5.4), greenyellow (z 5.6). Every LUAD module has z > 21 in LUSC.
+
+Table: `results/05_module_preservation.csv`.
+
+## 14. PANDA run 2 (proposal III.b): GTEx complete, LUAD and LUSC in progress
+
+- Run on a shared 56-core, 219 GB machine in a separate conda env `bst280` (R 4.5, `netZooR` 1.14.2, OpenBLAS). Same PANDA parameters, genes, TFs and samples as section 9.
+- `scripts/04a_panda_networks.R` now reads its base folder from `BST280_BASE` (default unchanged) and accepts group names as arguments. One group per process, 60 GB address-space cap, 8 threads, `nice` 10.
+- GTEx: converged after iteration 38 (hamming 0.00096), 63 min, peak memory 28.0 GB. Output 802 x 16,195, no missing values, range -6.68 to 14.17. Log: `results/04a_run2_GTEx_log.txt`.
+
+## 15. Decision on the two unresolved LUAD modules (confirmed)
+
+LUAD brown (LUAD-3) and LUAD green (LUAD-5) are called **LUAD-specific**. Recorded in the `team_decision` column of `results/05_module_calls_proposed.csv`; the original proposal (unresolved, low confidence) is kept beside it. The other 22 calls still await confirmation.
+
+- Meaning of the call: no equivalent LUSC module. Hubs shared with the closest LUSC module: 0 of 7 (brown), 1 of 22 (green). Pathway Jaccard 0.057 and 0.124.
+- Limit, to be reported with the call: the genes are still co-expressed in LUSC (density retained 0.72 and 0.69; z 39.2 and 21.3 against random gene sets). The grouping is LUAD-specific; the co-expression is not absent in LUSC. Few genes are strict LUAD-specific DEGs (23 of 661, 13 of 446).
+
+Update to section 14: LUAD complete. Converged after iteration 40 (hamming 0.00083), 61 min, peak memory 27.9 GB; 802 x 16,195, no missing values, range -8.36 to 14.31. Log: `results/04a_run2_LUAD_log.txt`. LUSC was still running at this commit.
+
+Numbered module tables (number = size rank within each network, 0 = unassigned): `results/05_{LUAD,LUSC}_module_table.csv`, `results/05_module_tables.pdf`.
+
+## 16. PANDA run 2: all three networks complete (supersedes the in-progress notes in section 14)
+
+- LUSC: converged after iteration 39 (hamming 0.00094), 61 min, peak memory 27.9 GB; 802 x 16,195, no missing values, range -8.62 to 13.94. Log: `results/04a_run2_LUSC_log.txt`.
+- The three networks have identical TF and gene order. Edge-weight correlation: GTEx-LUAD 0.922, GTEx-LUSC 0.919, LUAD-LUSC 0.968. The shared motif prior and the TCGA/GTEx study difference both contribute to these values.
+- Outputs: `results/04_panda_{GTEx,LUAD,LUSC}_regnet.rds` (Git LFS). Differential targeting has not been computed yet.
+
+## 17. Differential TF targeting on the unique modules (proposal III.b, III.d)
+
+Decisions (confirmed by the team on 2026-12-12, before any computation):
+
+- **Scope ("Both").** All 802 TFs are ranked by how their targeting of each unique module's genes changes; the TFs that are genes of a unique module, and the hubs, are reported separately.
+- **Unique modules.** All six module calls containing "specific": LUSC red, magenta, purple, pink (proposed) and LUAD green, brown (team-confirmed). LUAD brown is reported with its possible-technical caveat.
+- **Comparisons.** LUAD vs GTEx and LUSC vs GTEx; no direct LUAD vs LUSC ranking.
+- **Score.** Mean over the module's genes of (tumor edge weight minus GTEx edge weight).
+- **Differential TFs.** Top 20 gained and top 20 lost per module and comparison, with FDR < 0.05 flagged.
+- **Null.** 1,000 random same-size gene sets from the WGCNA (DE) genes scored by PANDA; z-score and BH-adjusted p.
+- **Extra steps.** Targets onto modules, targets vs DEGs, and whether the top TFs are DE. GSEA on targeting change was not run, by decision.
+- **Universes.** The DE genes for the null and the module overlaps; all 16,195 PANDA genes for the Fisher test.
+- **Highlighted TFs.** SOX2, FOXE1, HNF1B, TCF21, PKNOX2.
+
+Script: `scripts/04b_differential_tfs.R` (R 4.5.3, ggplot2 4.0.5, ggrepel 0.9.8, patchwork 1.3.2; run in Claude's workspace, about 25 s). Log: `results/04b_log.txt`.
+
+- Inputs: the three PANDA networks (identical TF and gene order checked); 5,610 of the 5,622 WGCNA genes are scored by PANDA (the null and overlap universe). The six modules hold 2,037 PANDA genes and 101 distinct TFs (108 TF-module pairs).
+- Null details: seed 280; the same random sets for both comparisons; p = two-sided normal p from z (median |null skewness| 0.06), BH over the 802 TFs within each module and comparison; the empirical p is reported beside it (Spearman 0.86 with the normal p).
+- Targets: each top TF's top or bottom 5% of edge change over all 16,195 genes. Targets onto the 24 non-grey modules: hypergeometric, BH within comparison. Targets vs DEGs: two-sided Fisher, DEG = limma FDR < 0.05 and |log2FC| > 1 in the same comparison, BH within comparison.
+- **Subtype-specific rewiring.** Correlation of the 802 TF changes between LUAD and LUSC: LUSC red -0.25, LUSC magenta 0.37, LUSC pink 0.80, LUSC purple 0.91, LUAD brown 0.94, LUAD green 0.97. Only the two high-confidence LUSC modules change differently in the two tumors (and far more in LUSC: sd of changes 0.21 vs 0.06, 0.17 vs 0.06).
+- **Module TFs in a top 20.** GRHL1 gained #2 on LUSC red in LUSC vs GTEx (z 11.0; GRHL1 up in LUSC, log2FC 1.43); ZIC2 lost #1 on LUSC purple in LUAD vs GTEx; PLAGL2 lost #16 on LUSC purple in LUSC vs GTEx; GATA2 lost #5 and #14 on LUAD brown (down in both tumors); HOXD1 lost #8 and ZFP28 gained #9 and #18 on LUAD brown.
+- **Highlighted hubs.** None is in a top 20 on any unique module. On their own module: SOX2 gained #138 and FOXE1 #104 on LUSC magenta in LUSC vs GTEx (FDR < 0.05), but not in LUAD (FDR 0.55, 0.66). HNF1B, TCF21 and PKNOX2 change little on their own modules. Best ranks anywhere: TCF21 #29 (LUSC pink), FOXE1 #49 (LUSC purple).
+- **Extra steps.** Distinct top TFs: 158 (LUAD vs GTEx), 131 (LUSC vs GTEx). Of these, 124 and 99 (78%, 76%) are not themselves DE. Gained- and lost-target sets enriched for DEGs: 23 and 49 of 158; 63 and 47 of 131. Significant target-to-module overlaps: 1,296 of 7,584 and 1,539 of 6,288 tests.
+- **Caveats, to be reported with the results.**
+  - The random-gene-set null flags 75% of the 9,624 TF-module tests at FDR < 0.05 (median |z| 5.1): module genes share PANDA edge patterns, so the FDR flag is weak evidence and the ranks carry the result.
+  - KRAB zinc-finger TFs (ZNF, ZSCAN, ZKSCAN, ZBTB, ZFP) hold 55% of top-20 slots but are 38% of TFs.
+  - Ranking by z instead of change shares only 0-13 of each top 20 (`rank_z_*` columns provided).
+  - Tumor-vs-GTEx changes mix tumor biology with the TCGA/GTEx study difference.
+
+Outputs (`results/`):
+
+- `04b_tf_module_targeting.csv`: all 9,624 TF x module x comparison results.
+- `04b_top_differential_tfs.csv`: the top 20 gained and lost, with DE status, Fisher and best module overlaps.
+- `04b_module_member_tfs.csv`: the 101 module TFs on their own module.
+- `04b_targets_vs_DEGs_fisher.csv`.
+- `04b_targets_onto_modules.csv`.
+
+Figures (`figures/`):
+
+- `04b_scatter_LUAD_vs_LUSC_change.png`: one panel per module, coloured by top-20 status, module TFs labelled, the five highlighted TFs boxed.
+- `04b_ranked_{module}.png`: six files; top 20 gained and lost per comparison, filled points = FDR < 0.05.

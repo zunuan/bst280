@@ -1,0 +1,14 @@
+No.,LUAD module,Genes,Theme,Call
+LUAD-1,turquoise,1003,Cell cycle,Common
+LUAD-2,blue,907,RNA splicing,Common
+LUAD-3,brown,661,Rho GTPase signaling,LUAD-specific
+LUAD-4,yellow,607,Immune (myeloid-weighted),Common
+LUAD-5,green,446,Normal lung genes,LUAD-specific
+LUAD-6,red,314,Stroma (smooth muscle/fibroblast),Common
+LUAD-7,black,256,Endothelium,Common
+LUAD-8,pink,127,Stroma (collagen/ECM),Common
+LUAD-9,magenta,116,Immune (lymphocyte),Common
+LUAD-10,purple,115,Motile cilia,Common
+LUAD-11,greenyellow,86,Protocadherin cluster,Common
+LUAD-12,tan,63,NRF2 stress response,Common
+LUAD-0,grey,921,Unassigned,
