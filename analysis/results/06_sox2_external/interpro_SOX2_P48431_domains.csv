@@ -1,0 +1,8 @@
+source_db,accession,name,type,start,end,protein_length
+cdd,cd01388,high mobility group (HMG)-box found in group B SRY-related high-mobility group (HMG) box (Sox) transcription factors,domain,39,118,317
+interpro,IPR050140,SRY-related HMG-box transcription factor-like,family,10,282,317
+interpro,IPR036910,High mobility group box domain superfamily,homologous_superfamily,34,116,317
+interpro,IPR009071,High mobility group box domain,domain,40,110,317
+interpro,IPR022097,Transcription factor SOX,family,110,200,317
+pfam,PF00505,HMG (high mobility group) box,domain,41,109,317
+pfam,PF12336,SOX transcription factor,family,110,200,317

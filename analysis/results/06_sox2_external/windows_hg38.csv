@@ -1,0 +1,4 @@
+window,chrom,start_1based,end_1based,ucsc_start_0based,length_bp
+promoter_-1kb_+500bp,chr3,181710925,181712425,181710924,1501
+enhancer_window_gene+-50kb,chr3,181661925,181764436,181661924,102512
+overview_gene+-2Mb,chr3,179711925,183714436,179711924,4002512

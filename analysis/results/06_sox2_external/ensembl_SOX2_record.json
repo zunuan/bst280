@@ -1,0 +1,66 @@
+{
+ "source": "ensembl_havana",
+ "assembly_name": "GRCh38",
+ "display_name": "SOX2",
+ "species": "homo_sapiens",
+ "strand": 1,
+ "start": 181711925,
+ "Transcript": [
+  {
+   "strand": 1,
+   "Parent": "ENSG00000181449",
+   "start": 181711925,
+   "end": 181714436,
+   "object_type": "Transcript",
+   "Translation": {
+    "length": 317,
+    "start": 181712361,
+    "id": "ENSP00000323588",
+    "Parent": "ENST00000325404",
+    "version": 1,
+    "db_type": "core",
+    "object_type": "Translation",
+    "end": 181713314,
+    "species": "homo_sapiens"
+   },
+   "source": "ensembl_havana",
+   "Exon": [
+    {
+     "species": "homo_sapiens",
+     "assembly_name": "GRCh38",
+     "start": 181711925,
+     "seq_region_name": "3",
+     "id": "ENSE00001228743",
+     "version": 6,
+     "strand": 1,
+     "db_type": "core",
+     "object_type": "Exon",
+     "end": 181714436
+    }
+   ],
+   "species": "homo_sapiens",
+   "display_name": "SOX2-201",
+   "assembly_name": "GRCh38",
+   "logic_name": "ensembl_havana_transcript_homo_sapiens",
+   "length": 2512,
+   "biotype": "protein_coding",
+   "version": 3,
+   "is_canonical": 1,
+   "seq_region_name": "3",
+   "id": "ENST00000325404",
+   "db_type": "core",
+   "gencode_primary": 1,
+   "ens_canon_extended": 0
+  }
+ ],
+ "end": 181714436,
+ "object_type": "Gene",
+ "logic_name": "ensembl_havana_gene_homo_sapiens",
+ "canonical_transcript": "ENST00000325404.3",
+ "seq_region_name": "3",
+ "id": "ENSG00000181449",
+ "version": 4,
+ "biotype": "protein_coding",
+ "description": "SRY-box transcription factor 2 [Source:HGNC Symbol;Acc:HGNC:11195]",
+ "db_type": "core"
+}

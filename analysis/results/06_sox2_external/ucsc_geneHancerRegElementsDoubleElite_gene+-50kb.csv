@@ -1,0 +1,4 @@
+chrom,chromStart,chromEnd,name,score,strand,thickStart,thickEnd,reserved,evidenceSources,elementType,eliteness
+chr3,181700356,181701014,GH03J181700,458,.,181700356,181701014,"255,51,51","ENCODE(Z-Lab),Ensembl,FANTOM5,dbSUPER",Promoter/Enhancer,Elite
+chr3,181704274,181704382,GH03J181704,126,.,181704274,181704382,"160,160,160","FANTOM5,dbSUPER",Enhancer,Elite
+chr3,181755791,181757300,GH03J181755,276,.,181755791,181757300,"95,95,95","ENCODE(Z-Lab),FANTOM5,dbSUPER",Enhancer,Elite

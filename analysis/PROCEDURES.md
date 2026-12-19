@@ -372,3 +372,143 @@ Figures (`figures/`):
 
 - `04b_scatter_LUAD_vs_LUSC_change.png`: one panel per module, coloured by top-20 status, module TFs labelled, the five highlighted TFs boxed.
 - `04b_ranked_{module}.png`: six files; top 20 gained and lost per comparison, filled points = FDR < 0.05.
+
+## 18. SOX2 deep dive (proposal section IV)
+
+Gene choice: SOX2 was picked after section 17's differential-TF work. It is a hub of LUSC magenta (kME 0.86, rank 2
+of 220 members), that module is called LUSC-specific, and SOX2's targeting of it gains significantly in LUSC vs GTEx
+(04b rank 138, FDR 1e-8) but not in LUAD (FDR 0.55). The LUAD-side alternatives were weaker on every one of those counts.
+
+Decisions (confirmed by the team on 2026-12-12, before any computation):
+
+- **Parts.** IV.a (NCBI Gene record and PubMed) and IV.b (UCSC tracks), plus SOX2 in this project's own data.
+  No clinical variables: no stage, sex, age or survival anywhere in this section.
+- **Comparisons.** LUSC vs GTEx and LUAD vs GTEx only, positive meaning higher or stronger in the tumour.
+  No LUAD vs LUSC contrast (the team dropped it explicitly).
+- **Genes.** SOX2 alone; partners and neighbours appear only as context.
+- **Predicted regulators.** The 10 TFs with the largest PANDA edge gain to SOX2 in LUSC vs GTEx among the 52 of
+  802 TFs whose motif prior links them to SOX2: ZNF22, ZNF613, ZKSCAN2, ZNF879, ZNF182, HMG20B, ZNF418, ARID5B, FOXD2, IRF1.
+- **SOX2's own targets.** Top and bottom 5% of SOX2's out-edge change over all 16,195 PANDA genes, 810 each way,
+  the same rule as section 17.
+- **Windows (GRCh38).** Promoter TSS −1 kb/+500 bp; enhancer window gene ±50 kb; overview gene ±2 Mb.
+- **Motif hits.** JASPAR 2024 matrices scanned on the hg38 sequence with motifmatchr (MOODS), p < 5e-5, background
+  from the window's own base composition, beside UCSC's own JASPAR 2024 track.
+- **Public data.** cBioPortal (TCGA PanCancer Atlas LUSC and LUAD), GTEx Portal v8, Human Protein Atlas; also
+  Ensembl, InterPro and UCSC annotation. All saved under `results/06_sox2_external/`; see SOURCES.md there.
+- **Literature.** About 12 key papers, each paraphrased with its PMID.
+
+Implementation notes:
+
+- `scripts/06_sox2_deep_dive.R` reads only this repo's files. Every public dataset was fetched once and committed,
+  so the script re-runs offline and the numbers cannot drift under it.
+- Only 5 of the 10 predicted regulators have a JASPAR matrix (IRF1 MA0050.4, FOXD2 MA0847.4, ZNF418 MA1980.1 from
+  CORE; ZNF879 UN1262.1 and ZNF182 UN0597.1 from UNVALIDATED). The other five, ZNF22, ZNF613, ZKSCAN2, HMG20B and
+  ARID5B, have none in any JASPAR collection, so no motif position can be drawn for them. The IRF1 matrix is the
+  mouse one, which is what the UCSC JASPAR 2024 track also uses for IRF1.
+- Motif hits are reported with the share falling in RepeatMasker repeats, because the two UNVALIDATED matrices are
+  low-complexity: ZNF182 gives 518 hits (50x chance, 85% in repeats) and ZNF879 156 (15x, 84%). Those two should be
+  read as noise rather than as evidence of binding. See `results/06_sox2_motif_summary.csv`.
+- Our scan and UCSC's JASPAR 2024 track disagree in the promoter: we call 1 ZNF182 and 1 ZNF879 hit (matrices the
+  track does not carry) and the track lists FOXD2, IRF1 and ZNF418 rows that fall below our p < 5e-5 cutoff. Both
+  are in `results/06_sox2_motif_vs_ucsc_jaspar2024.csv`; the promoter figure draws every track row for comparison.
+- The live UCSC views were agreed as part of IV.b. The custom-track file is served from this branch's raw GitHub
+  URL and the three view links are in `results/06_sox2_ucsc_links.md`; the file returns HTTP 200 and the links were
+  built from it, but UCSC answers automated requests with a Cloudflare human check, so no screenshot was taken from
+  this session. Opening a link in a normal browser clears the check. The same two views are drawn from the same
+  data, without the browser, in `figures/06_sox2_locus_50kb.png` and `figures/06_sox2_locus_promoter.png`.
+- The ±2 Mb window holds 109 Ensembl genes but only 15 survive 01's expression filter, so the neighbourhood panel
+  is a thin picture of the 3q26 amplicon and should not be read as a copy-number profile.
+
+Outputs: `scripts/06_sox2_deep_dive.R`; `results/06_sox2_*` (summary.md, expression_summary,
+coexpression, neighbourhood_2Mb, panda_regulators, targets, targets_onto_modules, targets_vs_DEGs, motif_hits,
+motif_summary, motif_vs_ucsc_jaspar2024, literature.md, ucsc_custom_tracks.txt, ucsc_links.md, log.txt), `results/06_sox2_external/`,
+and `figures/06_sox2_*.png` (8 figures). The script also writes `results/06_sox2_summary_numbers.rds`, every
+number of the section as one R object; it is gitignored because `*.rds` is LFS-tracked and it duplicates
+summary.md and the CSVs. Re-run the script to get it back.
+
+## 19. SOX2 slides and the live-browser check (proposal section IV, presentation)
+
+Two slide figures, `scripts/07_sox2_slides.R`, sized 13.33 x 7.5 in for a 16:9 slide with the smallest text
+at 18 pt. The script reads only 06's outputs and the committed public data, so it re-runs offline.
+Speaker notes, bullets and the numbers behind them: `results/07_sox2_slide_notes.md`.
+(The script also writes `results/07_slide_numbers.rds`; like 06's, it is gitignored because `*.rds` is
+LFS-tracked here and this workspace cannot reach GitHub's LFS storage. Re-run the script to get it back.)
+
+- `figures/07_slide1_sox2_what_and_why.png` — expression in the three groups; SOX2 mRNA against its TCGA
+  copy-number call; and a hand-drawn mechanism schematic (minor-groove binding and bending, the OCT4 to p63
+  partner switch, PKC-iota phosphorylation at T118 driving HHAT/Hedgehog and ETV4). The schematic is from
+  the literature, not from this project's data, and its sources are in the figure's Methods comment.
+- `figures/07_slide2_sox2_where_it_acts.png` — the locus with ENCODE cCREs, SOX2's own UniBind ChIP-seq
+  sites and our motif hits; the regulator sign flip; the targets against the DE calls.
+
+New analysis added for the slides:
+
+- **UniBind ChIP-seq in the window** (`results/06_sox2_external/unibind_robust_gene+-50kb.csv`, 4,360 sites,
+  170 factors, 1,254 datasets; and `unibind_SOX2_selfbinding_sites.csv`). Two results matter.
+  **SOX2 binds its own locus**: 39 distinct sites, 23 from squamous carcinoma lines (HNSCC, KYSE70, TT),
+  29 of 39 inside ENCODE cCREs and 34 of 39 in conserved elements, one of them 476 bp upstream of the TSS.
+  That agrees with Watanabe 2014, where SOX2 ChIP enrichment at the SOX2 locus fell after TP63 knockdown in
+  KYSE70. The promoter window carries 236 sites from 69 factors, including TP63, KLF5, GRHL2 and ELF3.
+  **UniBind has no ChIP-seq for 9 of the 10 predicted regulators.** It holds only factors with a JASPAR
+  matrix, so that silence is mostly absence of data, not absence of binding (this section first worded it as
+  "none of the 10 binds here", which overstated it; corrected in section 20). IRF1, the one it does hold
+  (9 human datasets, none from lung), has no site in the window. Our JASPAR motif hits overlap a real binding
+  site of any factor only 4.8% of the time against a 9.1% background.
+- Note on the UniBind call: `unibind_tfbs_in_region` returns sites in position order, so a `max_sites` below
+  the region's total silently truncates the far end of the window. The first run with `max_sites = 2000`
+  made the promoter look empty. Always check `truncated` in the result.
+
+Live UCSC: the custom-track file is served from this branch's raw GitHub URL and the three view links are in
+`results/06_sox2_ucsc_links.md`. The motif track is now split into `BST280 motifs CORE` (IRF1, FOXD2, ZNF418)
+and `BST280 motifs UNVALIDATED` (ZNF182, ZNF879, shown dense because ~85% of their hits fall in repeats).
+UCSC answers automated requests with a Cloudflare human check, which this session does not click, so the
+browser screenshots still need a person to tick the box once; the same two views are drawn from the same
+data in `figures/06_sox2_locus_50kb.png` and `06_sox2_locus_promoter.png`.
+
+## 20. Can the predicted regulators be checked with public binding data? (13 Dec)
+
+Asked because UCSC's JASPAR track lacks most of the 10 PANDA-predicted regulators: can they be searched by
+hand in NCBI's data instead? Everything below is in `results/06_sox2_regulator_evidence.csv` (one row per
+regulator), with provenance in `results/06_sox2_external/SOURCES.md`.
+
+- **Motifs.** UCSC's default JASPAR subtrack is now JASPAR 2026, and it holds only IRF1, FOXD2 and ZNF418, the
+  same 3 as JASPAR 2024 CORE. Our scan added ZNF182 and ZNF879 from the UNVALIDATED collection. The other 5
+  (ZNF22, ZNF613, ZKSCAN2, HMG20B, ARID5B) have no JASPAR matrix in any release. NCBI holds no motif database.
+- **Binding data.** UniBind: IRF1 only. NCBI GEO, searching sample titles for each factor with ChIP, ChIP-exo or
+  CUT&RUN: IRF1 27 samples, ZNF22 7 (GSE76494 ChIP-seq in HEK293, hg19; GSE249245 CUT&RUN in HEK293T, hg38),
+  ZNF418 1 (GSE76494), all others none. FOXD2's 7 title hits are H3K4me1 ChIP in FOXD2-perturbed HCT116 cells.
+- **Peaks at SOX2** (`scripts/06c_regulator_chip_at_sox2.py`, which reproduces `geo_peaks_at_sox2.csv` from the
+  downloaded GEO files). ZNF22 CUT&RUN: no peak within 1.4 Mb of SOX2. ZNF22 ChIP-seq: 0 to 2 peaks in the
+  gene ±50 kb window per replicate against 0.2 to 2.2 expected, except replicate 3 (167,418 peaks, 4.2% of the
+  genome); the replicates agree on only 1.6 to 4.7% of their peaks genome-wide, and the two window positions
+  that recur sit on (T)n simple repeats. ZNF418: 2 peaks in the window (+30.6 kb; +49.0 kb on an AluJ) against
+  0.48 expected, no promoter peak, and none on any of its 21 motif hits. No regulator has a promoter peak.
+- **Literature.** PubMed, `<TF>[tiab] AND SOX2[tiab]`: 0 papers for 8 of the 10 (ZNF879 is in no PubMed record);
+  3 each for FOXD2 and IRF1, all incidental, none in lung (`06_sox2_literature.md`).
+- **Verdict.** 3 of the 10 have been profiled, in kidney, blood or endothelial cells, and none binds at SOX2;
+  7 cannot be tested with public data. None has been profiled in lung or in a squamous line.
+- **Caveats.** A title search can miss samples named otherwise; ENCODE's own portal and ChIP-Atlas (which
+  reprocesses all public ChIP-seq in NCBI's SRA) were not searched from here. HEK293 binding says little about
+  squamous lung.
+- **Correction.** The slide-2 label and section 19 first said that none of the 10 binds at the locus. Only 3
+  were ever testable, so the label now reads "none confirmed by ChIP-seq" and the notes give the breakdown.
+
+The UCSC custom-track file also gained two tracks (section 9 of 06): SOX2's own UniBind sites and those of its
+squamous partners TP63, KLF5, GRHL2 and ELF3, and two `browser` lines that switch on ENCODE cCREs and
+RepeatMasker. It is written to be uploaded by hand under My Data > Custom Tracks as well as through the links.
+
+
+## 21. Pan-cancer SOX2 amplification figure
+
+`scripts/09_sox2_amplification_plot.py` turns `results/06_sox2_external/cbioportal_SOX2_amplification_by_cancer_type.csv`
+into `figures/06_sox2_amplification_pancancer.png`, a backup slide for the deep dive. Horizontal bars for the top
+20 of the 25 TCGA PanCancer Atlas 2018 cohorts that carry a CNA profile, ranked by the share of profiled samples
+with a GISTIC amplification call; the solid segment is amplification, the pale one gain-or-amplification. Lung
+squamous is the focal colour, the other squamous cohorts (head and neck, cervical) share its hue, lung
+adenocarcinoma is blue and the rest are grey. The 5 cohorts left out (DLBC, KICH, LAML, MESO, PCPG) are all at
+0.0% amplified. Sized 13.33 x 7.5 in with 18 pt as the smallest text, so it drops straight onto a 16:9 slide.
+
+Two things the figure does not say, which belong in the talk rather than on the slide: the TCGA oesophageal
+cohort mixes adenocarcinoma and squamous histologies, so its third place is not a clean squamous signal; and
+ovarian serous sits second at 18.4% without being squamous at all, which is why the slide title claims only
+that lung squamous is highest and not that amplification is squamous-specific.

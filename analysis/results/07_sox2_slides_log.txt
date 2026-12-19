@@ -1,0 +1,25 @@
+07 started 2026-12-13 09:52:48 
+figure: 07_slide1_sox2_what_and_why.png 13.33 x 7.5 in
+figure: 07_slide2_sox2_where_it_acts.png 13.33 x 7.5 in
+$ub_sites
+[1] 39
+
+$ub_squam
+[1] 23
+
+$ub_ccre
+[1] 29
+
+$ub_cons
+[1] 34
+
+$ub_prom
+[1] 1
+
+$prom_factors
+[1] 69
+
+$prom_sites
+[1] 236
+
+07 finished 2026-12-13 09:52:52 

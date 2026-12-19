@@ -39,3 +39,9 @@ for (s in c("LUAD", "LUSC")) { t <- o$tab[[s]]; g <- t$gene_id
     theme_graph(base_family = "sans", base_size = 9) + theme(legend.text = element_text(size = 7), plot.title = element_text(size = 11)) }
 write.csv(do.call(rbind, edges_all), file.path(res, "03_wgcna_module_network_edges.csv"), row.names = FALSE)
 for (s in names(plots)) ggsave(file.path(fig, paste0("03_wgcna_", s, "_module_network.png")), plots[[s]], width = 11, height = 8.5, dpi = 200, bg = "white")
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 03c_sessionInfo.txt beside the other results.
+sink(file.path(res, "03c_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

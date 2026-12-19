@@ -15,3 +15,9 @@ for (s in groups) { f <- file.path(res, paste0("04_panda_", s, "_regnet.rds")); 
   p <- panda(motif, expr = E, ppi = ppi, alpha = P$alpha, hamming = P$hamming, cor.method = P$cor.method, zScale = P$zScale, mode = P$mode, output = P$output, progress = TRUE)
   R <- p@regNet; cat(s, "regNet dim:", dim(R), " range:", round(range(R), 2), " elapsed min:", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), "\n")
   saveRDS(R, f, compress = FALSE) }
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 04a_sessionInfo.txt beside the other results.
+sink(file.path(res, "04a_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

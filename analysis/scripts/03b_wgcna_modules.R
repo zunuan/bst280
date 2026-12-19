@@ -46,3 +46,9 @@ J <- xtabs(jaccard ~ LUAD_module + LUSC_module, ov)
 png(file.path(fig, "03_wgcna_module_overlap_jaccard.png"), width = 1400, height = 1200, res = 150)
 pheatmap::pheatmap(J, color = colorRampPalette(c("white", "#B2182B"))(50), display_numbers = round(J, 2), number_color = "black", fontsize_number = 6, main = "Jaccard index, LUAD modules (rows) x LUSC modules (columns)"); dev.off()
 saveRDS(list(net = net, tab = tab, overlap = ov, params = P), file.path(res, "03_wgcna_objects.rds"))
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 03b_sessionInfo.txt beside the other results.
+sink(file.path(res, "03b_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

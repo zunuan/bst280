@@ -63,3 +63,9 @@ p4 <- ggplot(ct, aes(group, cluster, fill = frac)) +
 ggsave(file.path(fig, "02_kmeans_contingency.png"), p4, width = 12, height = 3.8, dpi = 150)
 
 cat("k = 3 mismatches by group:\n"); print(table(m3$group[m3$mismatch]))
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 02k_sessionInfo.txt beside the other results.
+sink(file.path(res, "02k_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

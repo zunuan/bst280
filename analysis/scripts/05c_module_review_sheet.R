@@ -23,3 +23,9 @@ for (i in seq_len(nrow(ev))) { m <- ev$module[i]; b <- ev$best_gene_match[i]; A 
     sprintf("- Pathways significant here only: %s", paste(clean(head(onlyA$pathway, 8)), collapse = "; ")),
     sprintf("- Where this module's genes sit in the other subtype: %s", { o <- if (sub(":.*", "", m) == "LUAD") "LUSC" else "LUAD"; t <- sort(table(gm[[o]]$module[match(A$gene_id, gm[[o]]$gene_id)]), decreasing = TRUE); paste(sprintf("%s %d", names(t), t), collapse = ", ") }), "") }
 writeLines(out, file.path(res, "05_module_review_sheet.md")); cat(length(out), "lines written\n")
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 05c_sessionInfo.txt beside the other results.
+sink(file.path(res, "05c_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

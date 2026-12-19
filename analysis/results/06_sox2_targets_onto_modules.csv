@@ -1,0 +1,97 @@
+comparison,targets,module,module_size,n_targets_in_U,overlap,fold,p,FDR,call,theme
+LUAD vs GTEx,gained,LUAD:black,255,186,3,0.354838709677419,0.992200106969627,1,common,Endothelium
+LUAD vs GTEx,gained,LUAD:blue,905,186,2,0.0666547852432722,0.999999999999871,1,common,RNA splicing / processing
+LUAD vs GTEx,gained,LUAD:brown,659,186,23,1.0526702237016,0.429497071945439,1,LUAD-specific,Rho GTPase / phosphoinositide signalling
+LUAD vs GTEx,gained,LUAD:green,445,186,3,0.203334541500544,0.999975116618451,1,LUAD-specific,"Normal-lung genes (ADH1B, TCF21)"
+LUAD vs GTEx,gained,LUAD:greenyellow,86,186,1,0.350712678169542,0.946187630309825,1,common,Protocadherin-gamma cluster
+LUAD vs GTEx,gained,LUAD:magenta,116,186,0,0,1,1,common,Immune (lymphocyte)
+LUAD vs GTEx,gained,LUAD:pink,127,186,1,0.23749047498095,0.986855459551156,1,common,Stroma (collagen / ECM)
+LUAD vs GTEx,gained,LUAD:purple,115,186,0,0,1,1,common,Motile cilia
+LUAD vs GTEx,gained,LUAD:red,312,186,2,0.193341604631927,0.999755019722713,1,common,Stroma (smooth muscle / fibroblast)
+LUAD vs GTEx,gained,LUAD:tan,61,186,2,0.988894764674775,0.606123778958146,1,common,NRF2 oxidative stress
+LUAD vs GTEx,gained,LUAD:turquoise,1002,186,111,3.34122078423798,1.557117262739e-38,4.98277524076481e-37,common,Cell cycle
+LUAD vs GTEx,gained,LUAD:yellow,607,186,23,1.14284955093798,0.277679506578709,0.919214918329519,common,Immune (myeloid-weighted)
+LUAD vs GTEx,gained,LUSC:black,250,186,4,0.48258064516129,0.969947581648017,1,common,Protocadherin-gamma cluster + focal adhesion
+LUAD vs GTEx,gained,LUSC:blue,750,186,95,3.82043010752688,2.42487023688057e-36,5.81968856851337e-35,common,Cell cycle
+LUAD vs GTEx,gained,LUSC:brown,666,186,4,0.18114889082631,0.999999868661296,1,common,Endothelium / normal-lung stroma
+LUAD vs GTEx,gained,LUSC:green,398,186,4,0.303128545955584,0.999425022567137,1,common,Stroma / ECM
+LUAD vs GTEx,gained,LUSC:greenyellow,124,186,3,0.729708636836629,0.785889633535925,1,common,NRF2 oxidative stress
+LUAD vs GTEx,gained,LUSC:magenta,218,186,9,1.24519088487718,0.297073051636819,0.944357321643707,LUSC-specific,SOX2 / xenobiotic metabolism
+LUAD vs GTEx,gained,LUSC:pink,243,186,4,0.496482145227665,0.964431668343246,1,LUSC-specific,Alveolar lineage / surfactant (NKX2-1)
+LUAD vs GTEx,gained,LUSC:purple,197,186,16,2.44964794498117,0.000757401762183828,0.00427709230409691,LUSC-specific,Chr3q genes (likely copy gain)
+LUAD vs GTEx,gained,LUSC:red,275,186,12,1.31612903225806,0.200481746834964,0.836793378093765,LUSC-specific,Keratinization / squamous differentiation
+LUAD vs GTEx,gained,LUSC:tan,82,186,0,0,1,1,common,Motile cilia
+LUAD vs GTEx,gained,LUSC:turquoise,1222,186,9,0.222137162768597,0.999999999989412,1,common,RNA splicing / processing
+LUAD vs GTEx,gained,LUSC:yellow,630,186,21,1.00537634408602,0.525117365684836,1,common,Immune
+LUAD vs GTEx,lost,LUAD:black,255,378,12,0.698412698412698,0.933101343369524,1,common,Endothelium
+LUAD vs GTEx,lost,LUAD:blue,905,378,153,2.50907655880032,3.00538125873192e-32,5.77033201676528e-31,common,RNA splicing / processing
+LUAD vs GTEx,lost,LUAD:brown,659,378,4,0.0900835802201508,1,1,LUAD-specific,Rho GTPase / phosphoinositide signalling
+LUAD vs GTEx,lost,LUAD:green,445,378,30,1.00053504547887,0.528496612358781,1,LUAD-specific,"Normal-lung genes (ADH1B, TCF21)"
+LUAD vs GTEx,lost,LUAD:greenyellow,86,378,2,0.345145810262089,0.982692775958271,1,common,Protocadherin-gamma cluster
+LUAD vs GTEx,lost,LUAD:magenta,116,378,19,2.43089764641489,0.000234862307789951,0.0014091738467397,common,Immune (lymphocyte)
+LUAD vs GTEx,lost,LUAD:pink,127,378,8,0.934883139607549,0.631024006100613,1,common,Stroma (collagen / ECM)
+LUAD vs GTEx,lost,LUAD:purple,115,378,20,2.58109040717736,6.82316471111414e-05,0.000436682541511305,common,Motile cilia
+LUAD vs GTEx,lost,LUAD:red,312,378,16,0.761090761090761,0.90440399029209,1,common,Stroma (smooth muscle / fibroblast)
+LUAD vs GTEx,lost,LUAD:tan,61,378,7,1.70309653916211,0.113965856031102,0.541099141966512,common,NRF2 oxidative stress
+LUAD vs GTEx,lost,LUAD:turquoise,1002,378,10,0.148116465481735,1,1,common,Cell cycle
+LUAD vs GTEx,lost,LUAD:yellow,607,378,11,0.268952171752831,0.999999999198413,1,common,Immune (myeloid-weighted)
+LUAD vs GTEx,lost,LUSC:black,250,378,10,0.593650793650794,0.977785103654569,1,common,Protocadherin-gamma cluster + focal adhesion
+LUAD vs GTEx,lost,LUSC:blue,750,378,3,0.0593650793650794,1,1,common,Cell cycle
+LUAD vs GTEx,lost,LUSC:brown,666,378,36,0.802230802230802,0.942044657626069,1,common,Endothelium / normal-lung stroma
+LUAD vs GTEx,lost,LUSC:green,398,378,20,0.745792454335168,0.940359799703481,1,common,Stroma / ECM
+LUAD vs GTEx,lost,LUSC:greenyellow,124,378,10,1.19687660010241,0.324229526342649,0.957077844130064,common,NRF2 oxidative stress
+LUAD vs GTEx,lost,LUSC:magenta,218,378,10,0.680792194553662,0.93040160589188,1,LUSC-specific,SOX2 / xenobiotic metabolism
+LUAD vs GTEx,lost,LUSC:pink,243,378,13,0.793977398915671,0.845229415073024,1,LUSC-specific,Alveolar lineage / surfactant (NKX2-1)
+LUAD vs GTEx,lost,LUSC:purple,197,378,1,0.0753363951333494,0.999999165942909,1,LUSC-specific,Chr3q genes (likely copy gain)
+LUAD vs GTEx,lost,LUSC:red,275,378,11,0.593650793650794,0.982213386779019,1,LUSC-specific,Keratinization / squamous differentiation
+LUAD vs GTEx,lost,LUSC:tan,82,378,19,3.4388308168796,1.34616909859514e-06,1.07693527887611e-05,common,Motile cilia
+LUAD vs GTEx,lost,LUSC:turquoise,1222,378,145,1.76103447380043,2.36540815542476e-14,3.24398832743967e-13,common,RNA splicing / processing
+LUAD vs GTEx,lost,LUSC:yellow,630,378,39,0.918745275888133,0.743939105879021,1,common,Immune
+LUSC vs GTEx,gained,LUAD:black,255,264,0,0,1,1,common,Endothelium
+LUSC vs GTEx,gained,LUAD:blue,905,264,2,0.0469613259668508,1,1,common,RNA splicing / processing
+LUSC vs GTEx,gained,LUAD:brown,659,264,14,0.45144157814871,0.999917698775758,1,LUAD-specific,Rho GTPase / phosphoinositide signalling
+LUSC vs GTEx,gained,LUAD:green,445,264,2,0.0955056179775281,0.99999999518812,1,LUAD-specific,"Normal-lung genes (ADH1B, TCF21)"
+LUSC vs GTEx,gained,LUAD:greenyellow,86,264,0,0,1,1,common,Protocadherin-gamma cluster
+LUSC vs GTEx,gained,LUAD:magenta,116,264,0,0,1,1,common,Immune (lymphocyte)
+LUSC vs GTEx,gained,LUAD:pink,127,264,3,0.501968503937008,0.943183568069234,1,common,Stroma (collagen / ECM)
+LUSC vs GTEx,gained,LUAD:purple,115,264,0,0,1,1,common,Motile cilia
+LUSC vs GTEx,gained,LUAD:red,312,264,0,0,1,1,common,Stroma (smooth muscle / fibroblast)
+LUSC vs GTEx,gained,LUAD:tan,61,264,5,1.74180327868852,0.157999241795009,0.689451236923676,common,NRF2 oxidative stress
+LUSC vs GTEx,gained,LUAD:turquoise,1002,264,214,4.53842315369261,1.10805174285483e-118,5.31864836570321e-117,common,Cell cycle
+LUSC vs GTEx,gained,LUAD:yellow,607,264,4,0.14003294892916,0.999999999763209,1,common,Immune (myeloid-weighted)
+LUSC vs GTEx,gained,LUSC:black,250,264,2,0.17,0.999938577443423,1,common,Protocadherin-gamma cluster + focal adhesion
+LUSC vs GTEx,gained,LUSC:blue,750,264,200,5.66666666666667,2.2317884234724e-127,2.1425168865335e-125,common,Cell cycle
+LUSC vs GTEx,gained,LUSC:brown,666,264,1,0.0319069069069069,0.999999999999999,1,common,Endothelium / normal-lung stroma
+LUSC vs GTEx,gained,LUSC:green,398,264,2,0.10678391959799,0.999999950137298,1,common,Stroma / ECM
+LUSC vs GTEx,gained,LUSC:greenyellow,124,264,8,1.37096774193548,0.228005791561368,0.851593732064025,common,NRF2 oxidative stress
+LUSC vs GTEx,gained,LUSC:magenta,218,264,12,1.1697247706422,0.328995508919709,0.957077844130064,LUSC-specific,SOX2 / xenobiotic metabolism
+LUSC vs GTEx,gained,LUSC:pink,243,264,0,0,1,1,LUSC-specific,Alveolar lineage / surfactant (NKX2-1)
+LUSC vs GTEx,gained,LUSC:purple,197,264,15,1.61802030456853,0.0436863380000459,0.2207309709476,LUSC-specific,Chr3q genes (likely copy gain)
+LUSC vs GTEx,gained,LUSC:red,275,264,3,0.231818181818182,0.999854705576461,1,LUSC-specific,Keratinization / squamous differentiation
+LUSC vs GTEx,gained,LUSC:tan,82,264,0,0,1,1,common,Motile cilia
+LUSC vs GTEx,gained,LUSC:turquoise,1222,264,11,0.191284779050736,1,1,common,RNA splicing / processing
+LUSC vs GTEx,gained,LUSC:yellow,630,264,0,0,1,1,common,Immune
+LUSC vs GTEx,lost,LUAD:black,255,416,22,1.16346153846154,0.256977749375083,0.894165429087084,common,Endothelium
+LUSC vs GTEx,lost,LUAD:blue,905,416,53,0.789763068423289,0.980789316428872,1,common,RNA splicing / processing
+LUSC vs GTEx,lost,LUAD:brown,659,416,22,0.450201354032917,0.999999001276468,1,LUAD-specific,Rho GTPase / phosphoinositide signalling
+LUSC vs GTEx,lost,LUAD:green,445,416,61,1.84858470181504,1.00350071656736e-06,8.757824435497e-06,LUAD-specific,"Normal-lung genes (ADH1B, TCF21)"
+LUSC vs GTEx,lost,LUAD:greenyellow,86,416,8,1.25447227191413,0.304948718447447,0.944357321643707,common,Protocadherin-gamma cluster
+LUSC vs GTEx,lost,LUAD:magenta,116,416,38,4.41768899204244,6.20228243839368e-16,9.92365190142989e-15,common,Immune (lymphocyte)
+LUSC vs GTEx,lost,LUAD:pink,127,416,12,1.27422774076317,0.230639969100673,0.851593732064025,common,Stroma (collagen / ECM)
+LUSC vs GTEx,lost,LUAD:purple,115,416,27,3.16617892976589,4.37801407636862e-08,4.20289351331387e-07,common,Motile cilia
+LUSC vs GTEx,lost,LUAD:red,312,416,29,1.25346708579882,0.118365437305174,0.541099141966512,common,Stroma (smooth muscle / fibroblast)
+LUSC vs GTEx,lost,LUAD:tan,61,416,1,0.221075031525851,0.991139626898724,1,common,NRF2 oxidative stress
+LUSC vs GTEx,lost,LUAD:turquoise,1002,416,9,0.121127936434823,1,1,common,Cell cycle
+LUSC vs GTEx,lost,LUAD:yellow,607,416,50,1.11083829679382,0.228214778117766,0.851593732064025,common,Immune (myeloid-weighted)
+LUSC vs GTEx,lost,LUSC:black,250,416,38,2.04980769230769,1.27279411066301e-05,8.72773104454637e-05,common,Protocadherin-gamma cluster + focal adhesion
+LUSC vs GTEx,lost,LUSC:blue,750,416,0,0,1,1,common,Cell cycle
+LUSC vs GTEx,lost,LUSC:brown,666,416,80,1.61988911988912,4.20898257836249e-06,3.10817175017538e-05,common,Endothelium / normal-lung stroma
+LUSC vs GTEx,lost,LUSC:green,398,416,39,1.32145100502513,0.0410780417178681,0.219082889161963,common,Stroma / ECM
+LUSC vs GTEx,lost,LUSC:greenyellow,124,416,2,0.217509305210918,0.999290466034545,1,common,NRF2 oxidative stress
+LUSC vs GTEx,lost,LUSC:magenta,218,416,0,0,1,1,LUSC-specific,SOX2 / xenobiotic metabolism
+LUSC vs GTEx,lost,LUSC:pink,243,416,21,1.16542022792023,0.260798250150399,0.894165429087084,LUSC-specific,Alveolar lineage / surfactant (NKX2-1)
+LUSC vs GTEx,lost,LUSC:purple,197,416,1,0.0684547051932839,0.999999807022122,1,LUSC-specific,Chr3q genes (likely copy gain)
+LUSC vs GTEx,lost,LUSC:red,275,416,19,0.931730769230769,0.663403607096057,1,LUSC-specific,Keratinization / squamous differentiation
+LUSC vs GTEx,lost,LUSC:tan,82,416,24,3.94699812382739,2.31716187801122e-09,2.4716393365453e-08,common,Motile cilia
+LUSC vs GTEx,lost,LUSC:turquoise,1222,416,45,0.496604714843258,0.999999999523502,1,common,RNA splicing / processing
+LUSC vs GTEx,lost,LUSC:yellow,630,416,87,1.86229395604396,1.87095873626832e-09,2.24515048352198e-08,common,Immune

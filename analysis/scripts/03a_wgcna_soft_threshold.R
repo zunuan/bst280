@@ -18,3 +18,9 @@ for (s in names(out)) text(out[[s]]$Power, out[[s]]$signedR2, out[[s]]$Power, co
 plot(f$Power, f$mean.k., type = "n", log = "y", xlab = "Soft-threshold power", ylab = "Mean connectivity", main = "Mean connectivity")
 for (s in names(out)) text(out[[s]]$Power, out[[s]]$mean.k., out[[s]]$Power, col = c(LUAD = "#EE6677", LUSC = "#228833")[s]); legend("topright", names(out), text.col = c("#EE6677", "#228833"), bty = "n")
 dev.off()
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 03a_sessionInfo.txt beside the other results.
+sink(file.path(res, "03a_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

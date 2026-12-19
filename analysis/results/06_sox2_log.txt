@@ -1,0 +1,350 @@
+06 started 2026-12-13 03:19:35 
+List of 16
+ $ gene             : chr "SOX2"
+ $ ens              : chr "ENSG00000181449"
+ $ chr              : chr "chr3"
+ $ tss              : int 181711925
+ $ tes              : int 181714436
+ $ prom             : int [1:2] -1000 500
+ $ flank            : int 50000
+ $ overview         : int 2000000
+ $ n_reg            : num 10
+ $ target_q         : num 0.05
+ $ motif_p          : num 5e-05
+ $ n_partners       : num 25
+ $ agreed_regulators: chr [1:10] "ZNF22" "ZNF613" "ZKSCAN2" "ZNF879" ...
+ $ prom_win         : int [1:2] 181710925 181712425
+ $ enh_win          : int [1:2] 181661925 181764436
+ $ ov_win           : int [1:2] 179711925 183714436
+01 params: gtex_keep_flag=RNASEQ; biotype=protein_coding; drop_chr=chrM; expr_thr_ln=0.693147180559945; expr_min_frac=0.2; n_hvg=2000; pca_center=TRUE; pca_scale=FALSE; hc_dist=1 - Pearson; hc_linkage=ward.D2; km_k=2,3,4,5; km_nstart=25; km_itermax=100; seed=280; map_flag_thr=70; out_mad=3; out_npc=5; out_sd=3 
+DE labels: down 3313, ns 11336, up 1614 | DEG table LUSC_DE: down 3313, ns 11336, up 1614 
+  group   n median    q1   q3  mean pct_tpm_above_1
+1  GTEx 564  0.422 0.147 1.05 0.716            26.6
+2  LUAD 515  1.992 0.823 3.06 2.042            71.5
+3  LUSC 498  4.802 3.470 5.51 4.365            95.0
+    comparison log2FC  fold    t         P       FDR DE rank_log2FC_among_up
+1 LUAD vs GTEx   1.93  3.81 17.1  1.82e-60  4.73e-60 up                  187
+2 LUSC vs GTEx   5.26 38.31 47.1 3.56e-303 6.35e-302 up                   21
+  n_up
+1 1013
+2 1614
+figure: 06_sox2_expression_by_group.png 7.2 x 3.6 in
+List of 9
+ $ r_LUSC_LUAD          : num 0.423
+ $ top100_median        : Named num [1:3] 0.6444 0.1896 0.0821
+  ..- attr(*, "names")= chr [1:3] "cor_LUSC" "cor_LUAD" "cor_GTEx"
+ $ top100_in_sox2_module: int 47
+ $ top100_chr3          : int 37
+ $ top100_luad_r_gt_0.3 : int 13
+ $ n_r_gt_0.5_LUSC      : int 362
+ $ n_r_gt_0.5_LUAD      : int 5
+ $ module_size          : int 220
+ $ kME_rank             : int 2
+         module          call                        theme
+22 LUSC:magenta LUSC-specific SOX2 / xenobiotic metabolism
+         gene cor_LUSC cor_LUAD cor_GTEx LUSC_module
+11473   ABCC5     0.79    0.367    0.358     magenta
+4320    SOX21     0.78    0.458    0.694     magenta
+15259   NTRK2     0.78    0.121    0.126     magenta
+11343 C3orf58     0.72    0.205    0.065     magenta
+15328   FOXE1     0.70   -0.022    0.451     magenta
+3824   RASSF9     0.70    0.128    0.464     magenta
+9466   ADAM23     0.70    0.188    0.061     magenta
+11914    ADH7     0.69    0.292    0.728     magenta
+15813   CHST7     0.69    0.054   -0.043        <NA>
+15051   DMRT2     0.69    0.311    0.026        <NA>
+$LUAD
+               gene_id gene_name module        kME   hub
+3964 ENSG00000181449.3      SOX2   grey 0.01407114 FALSE
+                       class strict_class             ens
+3964 shared (same direction) not specific ENSG00000181449
+
+$LUSC
+               gene_id gene_name  module       kME  hub                   class
+3964 ENSG00000181449.3      SOX2 magenta 0.8568353 TRUE shared (same direction)
+     strict_class             ens
+3964 not specific ENSG00000181449
+
+figure: 06_sox2_coexpression.png 7.2 x 4.4 in
+$n_genes
+[1] 109
+
+$n_tested
+[1] 15
+
+$n_pc
+[1] 17
+
+$rank_LUSC
+[1] 1
+
+$rank_LUAD
+[1] 1
+
+$up_LUSC
+[1] 5
+
+$up_LUAD
+[1] 1
+
+$down_LUSC
+[1] 3
+
+$down_LUAD
+[1] 3
+
+$median_r_LUSC
+[1] 0.5567907
+
+$median_r_LUAD
+[1] 0.1478929
+
+$modules_LUSC
+
+  magenta    purple turquoise    yellow 
+        1         4         2         1 
+
+              label        biotype log2FC_LUSC DE_LUSC log2FC_LUAD DE_LUAD
+45             SOX2 protein_coding        5.26      up      1.9295      up
+90           B3GNT5 protein_coding        1.54      up     -0.0045      ns
+80          DCUN1D1 protein_coding        1.45      up      0.3338      ns
+88           MCF2L2 protein_coding        1.14      up      0.0173      ns
+28             FXR1 protein_coding        1.13      up      0.0281      ns
+76           ATP11B protein_coding        0.95      ns     -0.3964      ns
+109          YEATS2 protein_coding        0.89      ns     -0.4688      ns
+32          DNAJC19 protein_coding        0.82      ns      0.0797      ns
+84            MCCC1 protein_coding        0.50      ns     -0.2466      ns
+108          KLHL24 protein_coding        0.18      ns     -0.5115      ns
+2             USP13 protein_coding       -0.11      ns     -0.0670      ns
+87            LAMP3 protein_coding       -0.28      ns     -0.2871      ns
+21  ENSG00000145075         lncRNA       -1.50    down     -1.6454    down
+19            TTC14 protein_coding       -1.51    down     -1.8674    down
+101           KLHL6 protein_coding       -1.63    down     -1.4990    down
+    cor_with_SOX2_LUSC LUSC_module
+45               1.000     magenta
+90               0.563      purple
+80               0.642      purple
+88               0.545      purple
+28               0.644      purple
+76               0.665        <NA>
+109              0.622        <NA>
+32               0.652        <NA>
+84               0.619        <NA>
+108              0.550        <NA>
+2                0.482        <NA>
+87               0.153        <NA>
+21               0.402   turquoise
+19               0.418   turquoise
+101             -0.045      yellow
+figure: 06_sox2_neighbourhood_2Mb.png 7.2 x 5.6 in
+Motif-supported top 10 regulators (LUSC vs GTEx): ZNF22 ZNF613 ZKSCAN2 ZNF879 ZNF182 HMG20B ZNF418 ARID5B FOXD2 IRF1 
+$n_tf
+[1] 802
+
+$n_motif
+[1] 52
+
+$in_strength
+      GTEx       LUAD       LUSC 
+-279.59784 -182.79346  -89.50732 
+
+$in_rank
+             LUAD        LUSC
+rank   6447.00000  2782.00000
+of    16195.00000 16195.00000
+value    96.80438   190.09052
+pct      60.19759    82.82803
+
+$cor_dLUSC_dLUAD
+[1] -0.6385159
+
+$motif_mean_d
+    FALSE      TRUE 
+0.2068986 0.6714721 
+
+$reg_in_top_LUAD
+[1] 0
+
+             tf d_LUSC rank_LUSC d_LUAD rank_LUAD z_within_tf_LUSC
+ZNF22     ZNF22   1.77         4 -1.829       780            0.974
+ZNF613   ZNF613   1.64         5 -2.294       790            0.842
+ZKSCAN2 ZKSCAN2   1.61         6 -0.961       745            1.301
+ZNF879   ZNF879   1.49        14 -2.567       795            0.807
+ZNF182   ZNF182   1.49        15 -2.415       794            0.745
+HMG20B   HMG20B   1.42        21 -1.005       749            1.276
+ZNF418   ZNF418   1.36        32 -2.787       797            0.725
+ARID5B   ARID5B   1.31        41 -0.701       718            1.384
+FOXD2     FOXD2   1.29        43 -1.243       761            1.101
+IRF1       IRF1   1.28        44 -2.217       788            0.759
+        pct_within_tf_LUSC tf_log2FC_LUSC tf_DE_LUSC tf_cor_with_SOX2_LUSC
+ZNF22                 85.7        -0.1838         ns              -0.09989
+ZNF613                82.1        -0.0558         ns              -0.17672
+ZKSCAN2               91.9         0.2663         ns               0.23538
+ZNF879                81.3        -0.2169         ns              -0.00801
+ZNF182                79.4        -0.7343         ns               0.24689
+HMG20B                90.6        -0.2677         ns               0.25137
+ZNF418                79.0        -1.3245       down              -0.19830
+ARID5B                91.6        -0.5243         ns               0.16159
+FOXD2                 87.4         0.0101         ns              -0.00477
+IRF1                  79.6        -1.2783       down              -0.27598
+        jaspar_matrix
+ZNF22            <NA>
+ZNF613           <NA>
+ZKSCAN2          <NA>
+ZNF879       UN1262.1
+ZNF182       UN0597.1
+HMG20B           <NA>
+ZNF418       MA1980.1
+ARID5B           <NA>
+FOXD2        MA0847.4
+IRF1         MA0050.4
+figure: 06_sox2_panda_regulators.png 7.2 x 4.8 in
+$n_each
+
+       gained   lost 
+ 14575    810    810 
+
+$overlap_gained
+[1] 441
+
+$overlap_lost
+[1] 340
+
+$r_dLUSC_dLUAD
+[1] 0.759165
+
+$outdeg
+                                 LUAD        LUSC
+rank_mean_change.SOX2      98.0000000 177.0000000
+rank_mean_abs_change.SOX2 211.0000000 210.0000000
+mean_change.SOX2            0.1823843   0.1309713
+mean_abs_change.SOX2        0.4849070   0.4721679
+
+$motif
+                              LUAD         LUSC
+pct_gained_with_motif 1.024691e+01 7.160494e+00
+pct_all_with_motif    1.697437e+01 1.697437e+01
+OR                    5.447001e-01 3.638375e-01
+p                     3.833617e-08 6.849008e-17
+
+     comparison targets         module module_size n_targets_in_U overlap
+         <char>  <char>         <char>       <int>          <int>   <int>
+1: LUSC vs GTEx  gained      LUSC:blue         750            264     200
+2: LUSC vs GTEx  gained LUAD:turquoise        1002            264     214
+3: LUAD vs GTEx  gained LUAD:turquoise        1002            186     111
+4: LUAD vs GTEx  gained      LUSC:blue         750            186      95
+5: LUAD vs GTEx    lost      LUAD:blue         905            378     153
+6: LUSC vs GTEx    lost   LUAD:magenta         116            416      38
+7: LUAD vs GTEx    lost LUSC:turquoise        1222            378     145
+8: LUSC vs GTEx    lost    LUSC:yellow         630            416      87
+       fold             p           FDR   call                     theme
+      <num>         <num>         <num> <char>                    <char>
+1: 5.666667 2.231788e-127 2.142517e-125 common                Cell cycle
+2: 4.538423 1.108052e-118 5.318648e-117 common                Cell cycle
+3: 3.341221  1.557117e-38  4.982775e-37 common                Cell cycle
+4: 3.820430  2.424870e-36  5.819689e-35 common                Cell cycle
+5: 2.509077  3.005381e-32  5.770332e-31 common RNA splicing / processing
+6: 4.417689  6.202282e-16  9.923652e-15 common       Immune (lymphocyte)
+7: 1.761034  2.365408e-14  3.243988e-13 common RNA splicing / processing
+8: 1.862294  1.870959e-09  2.245150e-08 common                    Immune
+     comparison targets     DE n_targets  n_DE overlap odds_ratio ci_low
+         <char>  <char> <char>     <int> <int>   <int>      <num>  <num>
+1: LUAD vs GTEx  gained     up       810  1009      82     1.7567 1.3675
+2: LUAD vs GTEx  gained   down       810  2796      27     0.1571 0.1026
+3: LUAD vs GTEx    lost     up       810  1009      28     0.5257 0.3451
+4: LUAD vs GTEx    lost   down       810  2796     252     2.2794 1.9446
+5: LUSC vs GTEx  gained     up       810  1611     239     4.2746 3.6232
+6: LUSC vs GTEx  gained   down       810  3306      10     0.0459 0.0219
+7: LUSC vs GTEx    lost     up       810  1611      37     0.4200 0.2923
+8: LUSC vs GTEx    lost   down       810  3306     344     3.0956 2.6698
+   ci_high        p      FDR
+     <num>    <num>    <num>
+1:  2.2329 1.30e-05 1.49e-05
+2:  0.2310 2.50e-36 5.00e-36
+3:  0.7710 4.30e-04 4.30e-04
+4:  2.6665 3.27e-23 5.23e-23
+5:  5.0325 2.63e-58 1.05e-57
+6:  0.0849 2.61e-66 2.09e-65
+7:  0.5870 1.17e-08 1.56e-08
+8:  3.5873 1.50e-48 4.01e-48
+                  gene    d_LUSC  d_LUAD target_LUSC target_LUAD
+ENSG00000178919  FOXE1  0.280152 -0.1752                        
+ENSG00000054392   HHAT  0.180060 -0.0361                        
+ENSG00000073282   TP63  0.178396  0.4378                        
+ENSG00000175832   ETV4  0.161643 -0.5577                        
+ENSG00000136352 NKX2-1  0.000137 -0.0164                        
+ENSG00000186081   KRT5 -0.024721 -0.1533                        
+ENSG00000163558  PRKCI -0.368310  0.0939                        
+figure: 06_sox2_targets.png 7.2 x 5.2 in
+sequence: chromosome:GRCh38:3:181661925:181764436:1 102512 
+    A     C     G     T 
+0.293 0.202 0.200 0.305 
+repeat-masked share of the window: 26.6 %
+       tf matrix_id  collection      species  hits expected_by_chance
+   <char>    <char>      <char>       <char> <int>              <num>
+1:   IRF1  MA0050.4        CORE Mus musculus    46               10.3
+2:  FOXD2  MA0847.4        CORE Homo sapiens    44               10.3
+3: ZNF418  MA1980.1        CORE Homo sapiens    21               10.3
+4: ZNF182  UN0597.1 UNVALIDATED Homo sapiens   518               10.3
+5: ZNF879  UN1262.1 UNVALIDATED Homo sapiens   156               10.3
+   obs_over_exp in_promoter pct_in_repeats p_repeat_enrichment
+          <num>       <int>          <num>               <num>
+1:         4.49           0          36.96            7.97e-02
+2:         4.29           0          65.91            5.49e-08
+3:         2.05           0           9.52            9.87e-01
+4:        50.53           1          84.56           4.39e-168
+5:        15.22           1          83.97            1.04e-50
+             top_repeats pct_in_cCRE pct_in_conserved
+                  <char>       <num>            <num>
+1: AluSx1, A-rich, AluJr        15.2             21.7
+2:     AluSp, AluJr, L2a        13.6             20.5
+3:        (TTTTG)n, MIR3        28.6             38.1
+4:    (T)n, AluSx, AluJo        15.6             11.6
+5:    (T)n, AluSx, AluSp        26.3             25.0
+        tf                   region     N
+    <char>                   <char> <int>
+ 1:  FOXD2         downstream flank    28
+ 2:  FOXD2           upstream flank    16
+ 3:   IRF1         downstream flank    20
+ 4:   IRF1           upstream flank    26
+ 5: ZNF182           SOX2 gene body     3
+ 6: ZNF182         downstream flank   362
+ 7: ZNF182 promoter (-1 kb/+500 bp)     1
+ 8: ZNF182           upstream flank   152
+ 9: ZNF418         downstream flank    13
+10: ZNF418           upstream flank     8
+11: ZNF879         downstream flank   103
+12: ZNF879 promoter (-1 kb/+500 bp)     1
+13: ZNF879           upstream flank    52
+   matrix_id     tf our_hits_promoter ucsc_track_rows_promoter
+      <char> <char>             <int>                    <int>
+1:  MA1980.1 ZNF418                 0                        1
+2:  MA0847.4  FOXD2                 0                        9
+3:  MA0050.4   IRF1                 0                        2
+4:  UN1262.1 ZNF879                 1                        0
+5:  UN0597.1 ZNF182                 1                        0
+   ucsc_rows_at_our_threshold ours_found_in_track
+                        <int>               <int>
+1:                          0                   0
+2:                          0                   0
+3:                          0                   0
+4:                          0                   0
+5:                          0                   0
+   track_at_threshold_found_by_us
+                            <int>
+1:                              0
+2:                              0
+3:                              0
+4:                              0
+5:                              0
+motif hits in cCREs: 141 of 785 | in conserved elements: 126 
+figure: 06_sox2_locus_50kb.png 7.2 x 7.6 in
+figure: 06_sox2_locus_promoter.png 7.2 x 4.6 in
+    study        rho            p
+   <fctr>      <num>        <num>
+1:   LUSC 0.56787881 1.135851e-42
+2:   LUAD 0.07977084 7.271743e-02
+figure: 06_sox2_cbioportal_protein.png 7.2 x 5.4 in
+figure: 06_sox2_gtex_tissues.png 7.2 x 7.6 in
+UCSC custom track file: /home/claude/results/sox2/analysis/results/06_sox2_ucsc_custom_tracks.txt 1010 lines
+06 finished 2026-12-13 03:19:59 | took 0.4 min

@@ -27,3 +27,9 @@ for (s in setdiff(unique(deg$strict_class), "not specific")) { x <- deg[deg$stri
 cat("strict specific genes on chrX/chrY:", sum(deg$strict_class != "not specific" & deg$chr %in% c("chrX", "chrY")), "\n")
 write.csv(deg, file.path(res, "02_DEG_classification.csv"), row.names = FALSE)
 write.csv(data.frame(gene_id = rownames(t), gene_name = deg$gene_name, log2FC = t$log2FC, AveExpr = t$AveExpr, t = t$t, P.Value = t$P.Value, adj.P.Val = t$adj.P.Val, DE = deg$LUADvsLUSC_DE)[order(t$adj.P.Val), ], file.path(res, "02_limma_LUAD_vs_LUSC.csv"), row.names = FALSE)
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 02b_sessionInfo.txt beside the other results.
+sink(file.path(res, "02b_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

@@ -1,0 +1,5 @@
+study_id,sample_id,protein_change,mutation_type,protein_pos_start,chromosome,start_position,reference_allele,variant_allele,ncbi_build
+lusc_tcga_pan_can_atlas_2018,TCGA-22-4613-01,M45L,Missense_Mutation,45,3,181430281,A,T,GRCh37
+lusc_tcga_pan_can_atlas_2018,TCGA-18-3407-01,R53S,Missense_Mutation,53,3,181430305,C,A,GRCh37
+lusc_tcga_pan_can_atlas_2018,TCGA-58-A46J-01,K124R,Missense_Mutation,124,3,181430519,A,G,GRCh37
+luad_tcga_pan_can_atlas_2018,TCGA-78-7155-01,G144R,Missense_Mutation,144,3,181430578,G,C,GRCh37

@@ -17,3 +17,9 @@ tab <- do.call(rbind, lapply(names(gm), function(s) { o <- setdiff(names(gm), s)
 num <- sapply(tab, is.numeric); tab[num] <- lapply(tab[num], round, 3); write.csv(tab, file.path(res, "05_module_preservation.csv"), row.names = FALSE); print(tab, row.names = FALSE)
 ## chromosome concentration of the strongest candidate modules
 chr <- setNames(de$chr, de$gene_id); for (m in c("red", "purple", "magenta", "pink")) { t <- sort(table(chr[ids[gm$LUSC$module == m]]), decreasing = TRUE); cat("LUSC", m, ":", paste(names(t)[1:3], t[1:3], collapse = ", "), "\n") }
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 05d_sessionInfo.txt beside the other results.
+sink(file.path(res, "05d_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

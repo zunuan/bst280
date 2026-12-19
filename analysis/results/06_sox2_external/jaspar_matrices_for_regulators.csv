@@ -1,0 +1,11 @@
+tf,matrix_id,collection,searched,jaspar_name,species,data_type,tf_class,tf_family,length,latest_matrix_id_2026_api,jaspar_release_used
+ZNF22,,,"human CORE, human any, vertebrate CORE, vertebrate any",,,,,,,,
+ZNF613,,,"human CORE, human any, vertebrate CORE, vertebrate any",,,,,,,,
+ZKSCAN2,,,"human CORE, human any, vertebrate CORE, vertebrate any",,,,,,,,
+ZNF879,UN1262.1,UNVALIDATED,"{""tax_id"": 9606}",ZNF879,Homo sapiens,ChIP-seq,C2H2 zinc finger factors,More than 3 adjacent zinc fingers,29.0,UN1262.1,"UNVALIDATED collection, single version"
+ZNF182,UN0597.1,UNVALIDATED,"{""tax_id"": 9606}",ZNF182,Homo sapiens,ChIP-exo,C2H2 zinc finger factors,More than 3 adjacent zinc fingers,12.0,UN0597.1,"UNVALIDATED collection, single version"
+HMG20B,,,"human CORE, human any, vertebrate CORE, vertebrate any",,,,,,,,
+ZNF418,MA1980.1,CORE,"{""collection"": ""CORE"", ""tax_id"": 9606}",ZNF418,Homo sapiens,ChIP-seq,C2H2 zinc finger factors,Factors with multiple dispersed zinc fingers,15.0,MA1980.1,2024 (UCSC jaspar2024 track version)
+ARID5B,,,"human CORE, human any, vertebrate CORE, vertebrate any",,,,,,,,
+FOXD2,MA0847.4,CORE,"{""collection"": ""CORE"", ""tax_id"": 9606}",FOXD2,Homo sapiens,CAP-SELEX,Fork head/winged helix factors,FOX,11.0,MA0847.4,2024 (UCSC jaspar2024 track version)
+IRF1,MA0050.4,CORE,"{""collection"": ""CORE"", ""tax_id"": 9606}",Irf1,Mus musculus,ReMap,Tryptophan cluster factors,Interferon-regulatory factors,11.0,MA0050.2,2024 (UCSC jaspar2024 track version)

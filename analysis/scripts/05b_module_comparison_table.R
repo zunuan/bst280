@@ -14,3 +14,9 @@ tab <- do.call(rbind, lapply(mods, function(m) { s <- sub(":.*", "", m); col <- 
              top_pathway = if (nrow(top)) sub("^(GOBP|KEGG|REACTOME)_", "", top$pathway[1]) else NA) }))
 write.csv(tab, file.path(res, "05_module_comparison_evidence.csv"), row.names = FALSE)
 print(tab[, c("module", "n_genes", "n_strict_LUAD", "n_strict_LUSC", "n_sig_pathways", "best_gene_match", "gene_jaccard", "gene_FDR", "pathway_jaccard_with_gene_match", "best_pathway_match", "best_pathway_jaccard")], row.names = FALSE)
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 05b_sessionInfo.txt beside the other results.
+sink(file.path(res, "05b_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

@@ -46,3 +46,9 @@ a <- gse[gse$ranking == "DE_LUAD_vs_GTEx", ]; b <- gse[gse$ranking == "DE_LUSC_v
 cat("\nNES correlation LUAD vs LUSC across", nrow(k), "sets:", round(cor(k$NES.x, k$NES.y), 3), "\n")
 cat("sets significant in both, same direction:", sum(k$FDR.x < .05 & k$FDR.y < .05 & sign(k$NES.x) == sign(k$NES.y)), " opposite:", sum(k$FDR.x < .05 & k$FDR.y < .05 & sign(k$NES.x) != sign(k$NES.y)),
     " LUAD only:", sum(k$FDR.x < .05 & k$FDR.y >= .05), " LUSC only:", sum(k$FDR.x >= .05 & k$FDR.y < .05), "\n")
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 05a_sessionInfo.txt beside the other results.
+sink(file.path(res, "05a_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

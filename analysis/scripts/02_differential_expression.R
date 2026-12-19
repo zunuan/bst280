@@ -95,3 +95,9 @@ pheatmap(Zc, cluster_rows = hc_g, cluster_cols = hc_s, annotation_col = meta[, c
          main = sprintf("%d DEGs, row z-score, 1 - Pearson / ward.D2", length(dg)))
 dev.off()
 saveRDS(list(fit = fit2, tt = tt, deg = deg, design = design, params = P), file.path(res, "02_limma_objects.rds"))
+
+## ---- session record -----------------------------------------------------------------------------
+## R and package versions as this script actually ran, for the methods appendix of the Quarto report
+## and for renv. Added 2026-12-17; writes 02_sessionInfo.txt beside the other results.
+sink(file.path(res, "02_sessionInfo.txt")); print(sessionInfo()); sink()
+print(sessionInfo())

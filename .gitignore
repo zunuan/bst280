@@ -1,0 +1,5 @@
+
+# 06 writes this R object beside 06_sox2_summary.md; it is LFS-tracked (*.rds) and holds nothing that
+# summary.md and the 06_sox2_*.csv files do not, so it stays local.
+analysis/results/06_sox2_summary_numbers.rds
+analysis/results/07_slide_numbers.rds

@@ -1,0 +1,3 @@
+study_id,citation,pmid,sample_count,cna_profiled,cna_gain,cna_amplification,cna_diploid,cna_shallow_deletion,amp_pct,gain_or_amp_pct,mutated_samples,total_mutations,mrna_profiled,both_cna_and_mrna,cna_deep_deletion
+lusc_tcga_pan_can_atlas_2018,"TCGA, Cell 2018","29625048,29596782,29622463,29617662,29625055,29625050,29617662,30643250,32214244,29625049,29850653,36334560",487,487,249,194,41,3,39.8,91.0,3,3,484,484,
+luad_tcga_pan_can_atlas_2018,"TCGA, Cell 2018","29625048,29596782,29622463,29617662,29625055,29625050,29617662,30643250,32214244,29625049,29850653,36334560",566,511,133,10,242,124,2.0,28.0,1,1,510,507,2.0
