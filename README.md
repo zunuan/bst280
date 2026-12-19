@@ -10,11 +10,26 @@ is built on; see [Building the Quarto report](#building-the-quarto-report).
 
 ---
 
+## Final report notebook
+
+`analysis/LUAD_LUSC_GTEx_analysis.ipynb` is the full project as one executed R notebook (Introduction, Methods with
+code and figures for every step, Results). `analysis/LUAD_LUSC_GTEx_analysis.html` is the same notebook rendered for
+reading in a browser.
+
+- It runs from `analysis/` with the R kernel (IRkernel) and takes about 4 minutes.
+- Preprocessing, exploratory analysis, differential expression, module comparison, differential TF targeting,
+  concordance and the SOX2 deep dive are computed live.
+- WGCNA network construction, PANDA, over-representation and GSEA are loaded from `analysis/results/`; their code is in
+  the notebook behind `RUN_HEAVY <- FALSE`.
+
+---
+
 ## Layout
 
 ```
 data/                     raw and derived data (see .gitattributes for what is tracked)
 load_data.Rmd             how the recount3 data was pulled
+analysis/LUAD_LUSC_GTEx_analysis.ipynb   the final report notebook (and .html)
 analysis/scripts/         the pipeline, numbered in run order
 analysis/results/         tables, logs, .rds objects, session records
 analysis/figures/         every figure, plus ucsc_exports/ for the Genome Browser panels
