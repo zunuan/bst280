@@ -512,3 +512,60 @@ Two things the figure does not say, which belong in the talk rather than on the 
 cohort mixes adenocarcinoma and squamous histologies, so its third place is not a clean squamous signal; and
 ovarian serous sits second at 18.4% without being squamous at all, which is why the slide title claims only
 that lung squamous is highest and not that amplification is squamous-specific.
+
+## 22. PANDA gene-level targeting and its GSEA (proposal III.b, III.d): `scripts/05e_panda_targeting_gsea.R`
+
+Purpose: `results/05_PANDA_targeting_GSEA.csv` was used by the 3d concordance but had no script in the repository. This script regenerates it.
+
+- Gene score: weighted in-degree = column sum of the 802 x 16,195 PANDA matrix (sum of incoming TF edge weights). Ranking = tumour in-degree minus GTEx in-degree. Written per gene to `results/05_PANDA_indegree.csv`, with a percentile column (0 = largest loss of incoming edges).
+- GSEA: same settings as the DE GSEA in section 10 (`fgseaMultilevel`, size 15-500, `eps = 0`, `nproc = 1`, `set.seed(280)` before each collection, BH within collection and contrast).
+- Check against the file used for the slides (all 10,364 rows): NES identical (max difference 1e-14) and the same 702 missing values. p-values differ in 139 sets (max 0.10), and 2 LUAD sets are FDR < 0.05 only in the rerun. This run used fgsea 1.36.0 (the team environment has 1.36.2, whose multilevel sampling may differ); it has not been rerun in the team environment.
+- The committed `results/05_PANDA_targeting_GSEA.csv` is the original file used for the 3d slides, so that section 25 reproduces the slide numbers exactly.
+
+## 23. GSEA sets without a p-value, retested (sensitivity for sections 10 and 22): `scripts/05f_gsea_missing_sets.R`
+
+fgsea leaves a set without a p-value when the gene-level statistics are unbalanced and suggests a larger `nPermSimple`. Only those sets were rerun (`nPermSimple` 10,000, then 100,000 for any still missing), same seed; BH recomputed within ranking and collection over all sets. Original files are not modified. Output: `results/05_GSEA_missing_sets_rerun.csv`.
+
+| Ranking | Missing | Recovered | Still missing | Recovered and FDR < 0.05 |
+|---|---|---|---|---|
+| DE LUAD vs GTEx | 112 | 102 | 10 | 65, all up in tumour |
+| DE LUSC vs GTEx | 13 | 13 | 0 | 11, all up in tumour |
+| PANDA LUAD vs GTEx | 398 | 315 | 83 | 139, all lost targeting |
+| PANDA LUSC vs GTEx | 304 | 261 | 43 | 134, all lost targeting |
+
+The missing sets are not random: in the DE ranking they are the strongest up-regulated sets (cell cycle, translation), and in the PANDA ranking the strongest lost-targeting sets. Counts of significant sets in sections 10 and 22 are therefore underestimates in those directions.
+
+## 24. LUSC-6 (red, keratinization) has no LUAD counterpart (proposal III.c): `scripts/06a_lusc6_keratinization_module.R`
+
+Adds to sections 11 and 15. Same genes compared across groups; GTEx is shown as a reference only.
+
+- Every LUSC module vs its closest LUAD module (`results/06a_lusc_module_best_match.csv`): LUSC-6 best Jaccard 0.036 (LUAD-1, 45 of 275 genes, FDR 1.0), containment 0.16; 131 of 275 genes (47.6%) are grey in LUAD against a baseline of 16.4%. Reference: cell cycle LUSC-2 vs LUAD-1 Jaccard 0.638, containment 0.91, 6.8% grey.
+- Pairwise correlation of the 275 genes (`06a_lusc6_correlation_by_group.csv`), median Pearson r: GTEx 0.049, LUAD 0.152, LUSC 0.346 (bicor 0.046, 0.131, 0.332). The 37 core genes (kME > 0.7): 0.14, 0.28, 0.60. Median SD of these genes in LUAD 1.00 log2 units against 0.81 for all 5,622 DEGs: they vary in LUAD, but not together.
+- A median r near 0.35 is typical for a module here (`06a_lusc_module_pairwise_r.csv`): LUSC modules range 0.25 to 0.43 (cilia 0.67); random DEG pairs 0.09. Under a one-factor model pairwise r is about kME_i x kME_j; for LUSC-6 the median product is 0.35 (correlation with the observed pairwise r 0.71).
+- Module score = mean log2(TPM+1) of the 275 genes (`06a_lusc6_module_score.csv`, `06a_lusc6_summary.csv`). Medians: GTEx 2.53, LUAD 2.66, LUSC 4.61 (LUSC - LUAD = 1.95 log2 units). The median per-gene limma log2FC LUAD vs LUSC is -1.48 (about 2.8-fold): a different statistic from the score difference. 151 of 515 LUAD (29%) exceed the GTEx 95th percentile; only 10 of these are among the 12 LUAD in the LUSC-led k-means cluster. The score correlates 0.992 with the module eigengene in LUSC.
+- TFs (`06a_lusc6_tf_support.csv`): within LUSC the score correlates with TP63 0.72 and SOX2 0.35 (SOX2 in LUAD 0.02). PANDA mean edge change to the LUSC-6 genes, LUSC vs GTEx: TP63 +0.240 (rank 71 of 802), SOX2 -0.094 (rank 640); top: HIF1A, GRHL1, GLI3, GLI2, ZNF692, GLI1. Co-expression and inferred edges, not measured binding.
+- Figures: `figures/06a_lusc_module_best_jaccard.png`, `06a_lusc6_correlation_heatmaps.png`, `06a_lusc6_module_score.png`.
+
+## 25. Network vs expression at the pathway level (proposal III.d): `scripts/06b_network_vs_expression_concordance.R`
+
+The concordance table follows `run_3d.R` (BST280_3d) and is identical to its output (status of all 10,364 rows). Added: a histone/HLA flag, gene-level evidence and a sensitivity check.
+
+- Flag rule (decided here, not by the team): a set is histone-dominated if at least 20% of its genes in the PANDA universe are replication-dependent histone genes (`^HIST[1-4]H`, 45 genes), HLA-dominated if at least 10% are HLA genes (19 genes). 80 and 82 sets flagged.
+- Counts (`results/06b_concordance_summary.csv`):
+
+| | LUAD vs GTEx | LUSC vs GTEx |
+|---|---|---|
+| Significant in both / expected by chance | 91 / 50.1 | 367 / 164.5 |
+| Odds ratio (Fisher) | 2.35 | 5.06 |
+| Same direction | 85 of 91 (93%) | 331 of 367 (90%) |
+| Opposite: all PANDA down, DE up; histone or HLA | 6; 4 | 36; 33 |
+| Same direction without flagged sets | 83 of 85 (98%) | 320 of 323 (99%) |
+| PANDA-only sets flagged; among the top 20 | 67 of 194; 20 | 61 of 277; 19 |
+
+- Gene level (`06b_histone_HLA_genes.csv`): median in-degree-change percentile of histone genes 1.6 (LUAD) and 1.4 (LUSC), 73% in the bottom 5%; HLA genes 4.1 and 3.6, 58% and 63%. Histone expression barely changes (median log2FC -0.07 and +0.12).
+- HLA class II and immune content (`06b_HLAII_immune_correlation.csv`): median correlation of the 13 HLA-D genes with PTPRC is 0.30 in GTEx, 0.64 in LUAD, 0.81 in LUSC; PTPRC log2FC vs GTEx -1.65 and -2.20.
+- Interpretation: the disagreements come from two gene families, histone genes (poorly captured by poly-A RNA-seq and not regulated by ordinary TFs) and HLA class II (tracks immune-cell content in bulk tumours). Both share the expression input with PANDA, so the agreement is not independent validation.
+- Sensitivity (`06b_concordance_sensitivity.csv`), using section 18: unavailable sets fall from 504 and 317 to 93 and 43; significant in both 181 and 488; same direction 94% and 90%; without flagged sets 98% and 97%. Among the top 20 PANDA-only sets, 15 and 16 are flagged (20 and 19 before). The main result holds; "nearly all of the strongest PANDA-only hits" weakens to "most".
+- Not reproduced here: the TF-level test in `run_3d.R` (Fisher test of DEGs among each TF's top-5% targets). It depends strongly on the fold-change cut-off (most TFs called "ns" have FDR < 0.05) and uses unsigned edge changes.
+- Figures: `figures/06b_concordance_scatter.png`, `06b_concordance_agreement.png`, `06b_histone_HLA_barcode.png`.
+- Environment for sections 17-20: R 4.3.3, fgsea 1.36.0 (built from source), WGCNA 1.72-5, ggplot2 3.4.4. All scripts read `BST280_BASE` (default as in 04a).
